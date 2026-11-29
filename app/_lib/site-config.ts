@@ -33,7 +33,7 @@ const VIDEO_SLOTS: { env: string; title: string; summary: string }[] = [
   {
     env: "FLOWTRA_VIDEO_PREAUTH_QUERIES",
     title: "Pre-auth and queries",
-    summary: "From the case file to an IHX draft, and a payer query answered with its documents.",
+    summary: "From the case file to a pre-auth draft on the payer portal, and a payer query answered with its documents.",
   },
   {
     env: "FLOWTRA_VIDEO_REVENUE_BOARD",
@@ -64,7 +64,15 @@ function mailto(subject: string): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }
 
-export function buildSiteConfig() {
+/**
+ * Which experience a request gets, and whether it was forced with `?site=` (then
+ * internal links carry the same parameter so the visitor stays in that experience).
+ */
+export type SiteRequest = { experience: Experience; forced: boolean };
+
+export function buildSiteConfig(site?: SiteRequest) {
+  const siteQuery = site?.forced ? `?site=${site.experience}` : "";
+
   const variant = readEnv("FLOWTRA_SITE_VARIANT");
   const configuredVariant: Experience | undefined =
     variant === "healthcare" || variant === "company" ? variant : undefined;
@@ -73,6 +81,16 @@ export function buildSiteConfig() {
   const healthcareUrl = trimTrailingSlash(
     readEnv("FLOWTRA_HEALTHCARE_URL") ?? `${companyUrl}/?site=healthcare`,
   );
+
+  // The company page's founder block renders only when a name is set.
+  const founderName = readEnv("FLOWTRA_FOUNDER_NAME");
+  const founder = founderName
+    ? {
+        name: founderName,
+        title: readEnv("FLOWTRA_FOUNDER_TITLE"),
+        note: readEnv("FLOWTRA_FOUNDER_NOTE"),
+      }
+    : undefined;
 
   const phone = readEnv("FLOWTRA_CONTACT_PHONE");
   const phoneDigits = phone?.replace(/[^\d]/g, "");
@@ -88,33 +106,36 @@ export function buildSiteConfig() {
     healthcareUrl,
     /** "Try the live demo": a secondary CTA only; "Book a demo" stays primary. */
     demoUrl: readEnv("FLOWTRA_DEMO_URL") ?? DEFAULT_DEMO_URL,
+    homeHref: `/${siteQuery}`,
     contact: {
       email: CONTACT_EMAIL,
-      bookDemoHref: mailto("Flowtra demo request"),
+      /** Every "Book a demo" goes to the request form (a mailto loses visitors without a mail app). */
+      bookDemoHref: `/book-demo${siteQuery}`,
       walkthroughHref: mailto("Flowtra walkthrough video"),
       phone,
       phoneHref: phoneDigits ? `tel:+${phoneDigits}` : undefined,
       whatsappHref: phoneDigits ? `https://wa.me/${phoneDigits}` : undefined,
     },
     videos,
+    founder,
   };
 }
 
 export type SiteConfig = ReturnType<typeof buildSiteConfig>;
 
-export async function detectExperience(searchParamsInput: SearchParamsInput): Promise<Experience> {
+export async function resolveSite(searchParamsInput: SearchParamsInput): Promise<SiteRequest> {
   const forced = readSingle((await searchParamsInput).site)?.toLowerCase();
   if (forced === "healthcare" || forced === "company") {
-    return forced;
+    return { experience: forced, forced: true };
   }
 
   const { configuredVariant } = buildSiteConfig();
   if (configuredVariant) {
-    return configuredVariant;
+    return { experience: configuredVariant, forced: false };
   }
 
   const requestHeaders = await headers();
   const host = (requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "")
     .toLowerCase();
-  return host.startsWith("healthcare.") ? "healthcare" : "company";
+  return { experience: host.startsWith("healthcare.") ? "healthcare" : "company", forced: false };
 }

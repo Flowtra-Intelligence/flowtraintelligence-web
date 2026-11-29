@@ -3,11 +3,12 @@
  *
  * Copy follows the approved offerings deck (_claude-handoff/marketing/DECK-CONTENT.md,
  * slides 1-15). Claim only what is live; when the deck changes, change this file with it.
- * Product stills are the privacy-cleared set in public/screens/v2 (invented patients).
+ * Product images come from app/_lib/screens.ts (demo captures and cleared HIS stills).
  */
 import type { ReactNode } from "react";
+import { SCREENS } from "../_lib/screens";
 import type { SiteConfig } from "../_lib/site-config";
-import { Screenshot, SectionHead, SiteFooter, SiteHeader } from "./SiteChrome";
+import { DarkHero, Screenshot, SectionHead, SiteFooter, SiteHeader } from "./SiteChrome";
 
 const NAV = [
   { label: "Ways to start", href: "#start" },
@@ -44,50 +45,47 @@ function FlowSteps({ steps, label }: { steps: { title: string; detail?: string }
 
 function Hero({ config }: { config: SiteConfig }) {
   return (
-    <section className="hero">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow">Flowtra Healthcare</p>
-          <h1>Revenue and operations for hospitals that treat insured patients.</h1>
-          <p className="hero-text">
-            Flowtra follows every insured claim until the money arrives. For hospitals that want
-            it, Flowtra HIS also runs registration, OPD, wards and billing on the same record, so
-            the admission, the bill and the claim are one story.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href={config.contact.bookDemoHref}>
-              Book a demo
-            </a>
-            <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
-              Try the live demo
-            </a>
-          </div>
-        </div>
+    <DarkHero
+      eyebrow="Flowtra Healthcare"
+      title="Revenue and operations for hospitals that treat"
+      accent="insured patients."
+      lead={
+        <p>
+          Flowtra follows every insured claim until the money arrives. For hospitals that want
+          it, Flowtra HIS also runs registration, OPD, wards and billing on the same record, so
+          the admission, the bill and the claim are one story.
+        </p>
+      }
+      primary={{ label: "Book a demo", href: config.contact.bookDemoHref }}
+      secondary={{ label: "Try the live demo", href: config.demoUrl, newTab: true }}
+      main={SCREENS.deskAttention}
+      overlay={SCREENS.readinessList}
+    />
+  );
+}
 
-        <aside className="problem-card" aria-labelledby="problem-title">
+function Problem() {
+  return (
+    <section id="problem" className="section section-problem">
+      <div className="container problem-grid">
+        <div className="reveal">
           <p className="eyebrow">The problem</p>
-          <h2 id="problem-title">Cash stuck in insured claims</h2>
+          <h2>Cash stuck in insured claims</h2>
+          <p className="note">
+            Screens on this page come from our demo hospital. Patients and amounts are invented.
+          </p>
+        </div>
+        <div className="card reveal">
           <Checklist
             items={[
               "Approvals come in lower than the bill; deductions go unexplained.",
               "TPA queries wait for an answer while the documents sit in another system.",
               "A rejection arrives weeks later; approved money is not followed until someone notices.",
-              "The insurance desk works across IHX, TPA mails, the HIS and spreadsheets. Nobody sees the whole picture.",
+              "The insurance desk works across payer portals, TPA mails, the HIS and spreadsheets. Nobody sees the whole picture.",
               "At discharge, the patient waits on the final approval, the bill and the summary, and nobody knows which one is holding things up.",
             ]}
           />
-        </aside>
-      </div>
-
-      <div className="container hero-shot">
-        <Screenshot
-          src="/screens/v2/ri_home_needs_attention.png"
-          width={704}
-          height={658}
-          priority
-          alt="Flowtra insurance desk home: a 'needs attention' list of high-priority claims above tiles for active cases, urgent queries, unlinked queries and the amount still stuck with payers."
-          caption="The insurance desk home on our demo hospital. Patients and amounts are invented."
-        />
+        </div>
       </div>
     </section>
   );
@@ -121,8 +119,8 @@ function WaysToStart({ config }: { config: SiteConfig }) {
       <div className="container">
         <SectionHead eyebrow="Three ways to start" title="Start with the claims; move the whole hospital when you are ready.">
           <p>
-            Revenue Intelligence is in every offering: the Flowtra desktop does the IHX and payer-mail
-            reading, and the web gives the insurance desk one list. Add our HIS so the admission, the
+            Revenue Intelligence is in every offering: the Flowtra desktop reads payer portals and
+            payer mail, and the web gives the insurance desk one list. Add our HIS so the admission, the
             bill and the claim sit on one record, or keep your own HIS and let Flowtra work beside it.
             No custom code is written for any hospital.
           </p>
@@ -185,8 +183,8 @@ function RevenueIntelligence() {
       <div className="container">
         <SectionHead eyebrow="Revenue Intelligence" title="One list for the insurance desk, from pre-auth to the bank credit.">
           <p>
-            The claim list is built from what the Flowtra desktop reads on IHX and in the payer
-            mailbox. The desk opens Flowtra and sees what to do first, not a report.
+            The claim list is built from what the Flowtra desktop reads on payer portals and in the
+            payer mailbox. The desk opens Flowtra and sees what to do first, not a report.
           </p>
         </SectionHead>
 
@@ -194,6 +192,7 @@ function RevenueIntelligence() {
           <FeatureRow
             eyebrow="What the desk sees each day"
             title="Money at risk first, most serious at the top."
+            shot={<Screenshot screen={SCREENS.deskHome} />}
           >
             <Checklist
               items={[
@@ -210,12 +209,7 @@ function RevenueIntelligence() {
             eyebrow="Pre-auth and queries"
             title="Gaps found before the pre-auth goes, not after the query comes back."
             shot={
-              <Screenshot
-                src="/screens/v2/ri_case_file.png"
-                width={1046}
-                height={668}
-                alt="A case file with Pre-auth, Enhancement, Query reply and Claim steps, and a to-do list split into 'Fix before submitting' and 'Likely insurer query'."
-              />
+              <Screenshot screen={SCREENS.caseFile} />
             }
           >
             <p>
@@ -237,18 +231,10 @@ function RevenueIntelligence() {
           <FeatureRow
             eyebrow="The revenue board"
             title="Every rupee traced to its source."
-            shot={
-              <Screenshot
-                src="/screens/v2/ri_revenue_board.png"
-                width={1046}
-                height={668}
-                alt="Revenue Episodes board with tiles for episodes, visible amount at risk, financial conflicts and stale sources, and a list of insured stays with the amount at risk for each."
-              />
-            }
           >
             <Checklist
               items={[
-                <><strong>Revenue Episodes</strong> join every source about one insured stay into one story: the IHX claim, the billing record and the payer&apos;s mail.</>,
+                <><strong>Revenue Episodes</strong> join every source about one insured stay into one story: the claim on the payer portal, the billing record and the payer&apos;s mail.</>,
                 <>When the sources disagree, Flowtra flags a <strong>data issue</strong> for review instead of quietly picking one.</>,
                 <>Sources not read recently are marked <strong>stale</strong>, not trusted.</>,
                 "Each stay shows what is pending and the next safe step, for example tracking the remittance until the bank credit is confirmed.",
@@ -266,11 +252,11 @@ function DesktopSection() {
   return (
     <section id="desktop" className="section section-tint">
       <div className="container">
-        <SectionHead eyebrow="The Flowtra desktop" title="The desktop does the IHX work. Your staff check and submit.">
+        <SectionHead eyebrow="The Flowtra desktop" title="The desktop does the payer portal work. Your staff check and submit.">
           <p>
             We automate the typing, not the decision. A Flowtra desktop at the hospital, signed in to
-            IHX, reads claim statuses and the payer mailbox for you, and prepares drafts. A person
-            always presses submit, and the record shows who did.
+            the payer portals (IHX today), reads claim status from the portals and payer mail for
+            you, and prepares drafts. A person always presses submit, and the record shows who did.
           </p>
         </SectionHead>
 
@@ -278,7 +264,7 @@ function DesktopSection() {
           label="How a pre-auth reaches the insurer"
           steps={[
             { title: "Web", detail: "The desk prepares the pre-auth or query reply." },
-            { title: "Flowtra desktop", detail: "Fills the IHX form and saves it as a draft." },
+            { title: "Flowtra desktop", detail: "Fills the payer portal form and saves it as a draft." },
             { title: "Your staff", detail: "Check the draft and submit it." },
             { title: "Back in Flowtra", detail: "The status is read back onto the claim." },
           ]}
@@ -288,18 +274,13 @@ function DesktopSection() {
           eyebrow="Drafts, never sends"
           title="Nothing goes to the insurer on its own."
           shot={
-            <Screenshot
-              src="/screens/v2/ri_preauth_save_draft.png"
-              width={1110}
-              height={688}
-              alt="The 'Prepare IHX draft' dialog, step 4 of 4: 'Save the draft'. It says nothing is sent to the insurer; you check the draft on IHX and submit it there."
-            />
+            <Screenshot screen={SCREENS.preauthDraft} />
           }
         >
           <Checklist
             items={[
-              <><strong>Pre-auth:</strong> the desk prepares it on the web; the desktop fills the IHX pre-auth form and saves it there as a draft.</>,
-              <><strong>Query replies:</strong> the desktop saves the reply as a draft in Gmail or on IHX.</>,
+              <><strong>Pre-auth:</strong> the desk prepares it on the web; the desktop fills the pre-auth form on the payer portal and saves it there as a draft; your staff submit it.</>,
+              <><strong>Query replies:</strong> the desktop saves the reply as a draft in payer mail or on the payer portal.</>,
               <><strong>Your staff check the draft and submit it.</strong></>,
               <><strong>Automation health</strong> shows the supervisor whether each robot is running, waiting or needs attention. If the desktop is off or the session drops, the work waits in a queue.</>,
             ]}
@@ -372,13 +353,7 @@ function HisSection() {
         </div>
 
         <div className="wide-shot">
-          <Screenshot
-            src="/screens/v2/his_ch09_admission_lanes.png"
-            width={1046}
-            height={308}
-            alt="An admission in progress: lanes for bed, room ready, ward, money and transport, each showing its status and time."
-            caption="An admission moving through bed, housekeeping, ward, money and transport."
-          />
+          <Screenshot screen={SCREENS.admissionLanes} caption="An admission moving through bed, housekeeping, ward, money and transport." />
         </div>
 
         <p className="note">
@@ -418,24 +393,19 @@ function DischargeSection() {
               items={[
                 <><strong>&ldquo;Before the patient leaves&rdquo;:</strong> once the doctor marks the patient fit, every desk sees what still stands (summary not signed, final bill not issued, dues, the insurer&apos;s final approval) and who clears each one.</>,
                 <>Each item drops off as it is done, until the list reads &ldquo;Nothing on this list holds the patient back&rdquo;.</>,
-                <>When IHX shows that a final approval has been requested, the insurance desk gets one task to chase the insurer, timed against IRDAI&apos;s 3-hour window.</>,
+                <>When the payer portal shows that a final approval has been requested, the insurance desk gets one task to chase the insurer, timed against IRDAI&apos;s 3-hour window.</>,
                 "A supervisor can override a money hold with a reason, and the override shows on the owner's day.",
               ]}
             />
             <p className="note">
-              The 3-hour task runs from what the Flowtra desktop reads on IHX, so it works for
+              The 3-hour task runs from what the Flowtra desktop reads on the payer portal, so it works for
               hospitals on their own HIS too. The readiness list is part of Flowtra HIS.
             </p>
           </div>
         </div>
 
         <div className="wide-shot">
-          <Screenshot
-            src="/screens/v2/his_ch23_before_patient_leaves.png"
-            width={1046}
-            height={621}
-            alt="A patient's stay page after the fit mark: three items before the patient leaves (discharge summary, final bill, insurer's final approval), each naming the desk that clears it."
-          />
+          <Screenshot screen={SCREENS.beforePatientLeaves} />
         </div>
       </div>
     </section>
@@ -458,12 +428,7 @@ function OwnerControls() {
           eyebrow="The owner's day"
           title="Money is exact to the paisa, and the ledger only grows."
           shot={
-            <Screenshot
-              src="/screens/v2/his_ch20_owners_day.png"
-              width={1078}
-              height={678}
-              alt="The owner's day page: days not yet reviewed, items that involve the reviewer, money reversed or gaps in control, and UPI payments by cashier."
-            />
+            <Screenshot screen={SCREENS.ownersDay} />
           }
         >
           <Checklist
@@ -496,7 +461,7 @@ function OwnHisSection() {
           label="How Flowtra works beside your HIS"
           steps={[
             { title: "Your HIS", detail: "Exports admission and bill files." },
-            { title: "Flowtra desktop", detail: "Imports them, and also reads IHX and payer mail." },
+            { title: "Flowtra desktop", detail: "Imports them, and also reads payer portals and payer mail." },
             { title: "Flowtra web", detail: "Claims, queries, case files and the revenue board." },
           ]}
         />
@@ -575,7 +540,7 @@ function GettingStarted() {
           steps={[
             { title: "1. Set-up", detail: "Your hospital created in Flowtra; defaults confirmed from your answers." },
             { title: "2. Desktop install", detail: "On the insurance desk PCs." },
-            { title: "3. IHX and mailbox", detail: "IHX sign-in and the payer mailbox connected." },
+            { title: "3. Payer portals and mail", detail: "Payer portal sign-ins and the payer mailbox connected." },
             { title: "4. Data import", detail: "Tariff books, plus HIS masters and rate card, or your HIS's column map." },
             { title: "5. Training and go-live", detail: "Each desk trained; HIS desks run the downtime drill." },
           ]}
@@ -588,7 +553,7 @@ function GettingStarted() {
               items={[
                 "Creates your hospital in Flowtra, with its own database, and switches on the parts you use.",
                 "Sets your number series, bill heading, control level, deposit rule and room-day rule from your answers.",
-                "Installs the Flowtra desktop on the insurance desk PCs and connects IHX and the payer mailbox.",
+                "Installs the Flowtra desktop on the insurance desk PCs and connects the payer portals and the payer mailbox.",
                 "Gives your administrator the first supervisor's sign-in code, in person or by phone.",
               ]}
             />
@@ -723,6 +688,7 @@ export function HealthcareSite({ config }: { config: SiteConfig }) {
       <SiteHeader experience="healthcare" nav={NAV} cta={{ label: "Book a demo", href: config.contact.bookDemoHref }} />
       <main id="top">
         <Hero config={config} />
+        <Problem />
         <WaysToStart config={config} />
         <RevenueIntelligence />
         <DesktopSection />

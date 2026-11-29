@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" effectiveDate="20 November 2026">
+    <LegalPage title="Privacy policy" effectiveDate="29 November 2026">
       <p>
         This policy explains how Flowtra Intelligence (&quot;Flowtra&quot;, &quot;we&quot;) handles
         data in this website and in Flowtra Healthcare, our software for hospital revenue and
@@ -123,6 +123,17 @@ export default function PrivacyPage() {
           myaccount.google.com/permissions
         </a>
         . Once access is removed, Flowtra stops reading the mailbox.
+      </p>
+
+      <h2>Demo requests</h2>
+      <p>
+        When you ask for a demo on this website, we collect your name, your hospital&apos;s name,
+        city and number of beds, your role, your mobile or WhatsApp number, and, if you give them,
+        your email address and message. We use them only to contact you about a demo, and we
+        don&apos;t share them. They are held by our form provider, Netlify, and in our email. We
+        delete them when you ask us to, or once we no longer need them to arrange or follow up the
+        demo. To ask for deletion, email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
 
       <h2>How long we keep data</h2>

@@ -3,10 +3,13 @@ import { CompanySite } from "./_components/CompanySite";
 import { HealthcareSite } from "./_components/HealthcareSite";
 import {
   buildSiteConfig,
-  detectExperience,
+  resolveSite,
   type Experience,
   type SearchParamsInput,
 } from "./_lib/site-config";
+
+/** Social preview: the attention list on navy, 1200x630 JPEG (crawlers that skip WebP). */
+const OG_IMAGE = "/screens/demo/og_share.jpg";
 
 // The experience depends on the request host and on runtime env, so render per request.
 export const dynamic = "force-dynamic";
@@ -18,16 +21,16 @@ const SEO: Record<
   healthcare: {
     title: "Flowtra Healthcare | Insurance revenue and HIS for hospitals",
     description:
-      "Flowtra follows every insured claim for Indian private hospitals: pre-auth, TPA queries and IHX work drafted for your staff to submit, and every rupee traced to its source. Add Flowtra HIS for OP, IP, billing and discharge on one record.",
-    image: "/screens/v2/ri_home_needs_attention.png",
+      "Flowtra follows every insured claim for Indian private hospitals: pre-auth, payer queries and payer portal work drafted for your staff to submit, and every rupee traced to its source. Add Flowtra HIS for OP, IP, billing and discharge on one record.",
+    image: OG_IMAGE,
     imageAlt: "Flowtra insurance desk home with claims that need attention",
   },
   company: {
     title: "Flowtra Intelligence | Software for hospital revenue and operations",
     description:
       "Flowtra Intelligence builds Flowtra Healthcare: insurance revenue control and a hospital information system for Indian private hospitals.",
-    image: "/screens/v2/ri_revenue_board.png",
-    imageAlt: "Flowtra Healthcare revenue board",
+    image: OG_IMAGE,
+    imageAlt: "Flowtra insurance desk home with claims that need attention",
   },
 };
 
@@ -36,7 +39,7 @@ export async function generateMetadata({
 }: {
   searchParams: SearchParamsInput;
 }): Promise<Metadata> {
-  const experience = await detectExperience(searchParams);
+  const { experience } = await resolveSite(searchParams);
   const config = buildSiteConfig();
   const url = experience === "healthcare" ? config.healthcareUrl : config.companyUrl;
   const seo = SEO[experience];
@@ -66,9 +69,9 @@ export async function generateMetadata({
 }
 
 export default async function Home({ searchParams }: { searchParams: SearchParamsInput }) {
-  const experience = await detectExperience(searchParams);
-  const config = buildSiteConfig();
-  return experience === "healthcare" ? (
+  const site = await resolveSite(searchParams);
+  const config = buildSiteConfig(site);
+  return site.experience === "healthcare" ? (
     <HealthcareSite config={config} />
   ) : (
     <CompanySite config={config} />

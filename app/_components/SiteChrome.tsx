@@ -1,31 +1,35 @@
 /**
- * Header, footer and the small building blocks shared by both experiences
- * (company and healthcare). The legal pages keep their own shell in LegalPage.tsx.
+ * Header, first screen, footer and the small building blocks shared by both
+ * experiences (company and healthcare). The legal pages keep their own shell in
+ * LegalPage.tsx.
+ *
+ * Visual direction (owner, Nov 2026, "bold modern"): a deep navy first screen with a
+ * gradient headline and two overlapping product screenshots; everything below it is
+ * light and calm.
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Experience } from "../_lib/site-config";
+import type { Screen } from "../_lib/screens";
 
 export type NavItem = { label: string; href: string };
 
 function BrandLockup({ experience }: { experience: Experience }) {
-  const isCompany = experience === "company";
   return (
     <a href="#top" className="brand-lockup" aria-label="Flowtra home">
       {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
       <img
-        src={isCompany ? "/flowtra-intelligence-company-logo.png" : "/flowtra-mark-192.png"}
-        srcSet={isCompany ? undefined : "/flowtra-mark-192.png 192w, /flowtra-mark-512.png 512w"}
-        sizes="48px"
+        src="/flowtra-mark-192.png"
+        srcSet="/flowtra-mark-192.png 192w, /flowtra-mark-512.png 512w"
+        sizes="40px"
         alt=""
-        width={48}
-        height={48}
+        width={40}
+        height={40}
         className="brand-mark"
         draggable={false}
       />
-      <span className="brand-copy">
-        <strong>{isCompany ? "FLOWTRA INTELLIGENCE" : "FLOWTRA HEALTHCARE"}</strong>
-        <small>{isCompany ? "Software for hospital operations" : "Hospital revenue and HIS"}</small>
+      <span className="brand-name">
+        {experience === "company" ? "FLOWTRA INTELLIGENCE" : "FLOWTRA HEALTHCARE"}
       </span>
     </a>
   );
@@ -45,32 +49,110 @@ export function SiteHeader({
       <div className="container header-inner">
         <BrandLockup experience={experience} />
 
-        <nav className="site-nav" aria-label="Primary">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        {/* Pages without sections (the demo form) pass an empty nav: no links, no menu. */}
+        {nav.length > 0 ? (
+          <nav className="site-nav" aria-label="Primary">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
 
         <div className="header-actions">
-          <a className="button button-primary button-small" href={cta.href}>
+          <a className="button button-light button-small" href={cta.href}>
             {cta.label}
           </a>
           {/* Small screens: the section links fold into a native disclosure menu (no script). */}
-          <details className="mobile-menu">
-            <summary aria-label="Open menu">Menu</summary>
-            <nav aria-label="Sections">
-              {nav.map((item) => (
-                <a key={item.href} href={item.href}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </details>
+          {nav.length > 0 ? (
+            <details className="mobile-menu">
+              <summary aria-label="Open menu">Menu</summary>
+              <nav aria-label="Sections">
+                {nav.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          ) : null}
         </div>
       </div>
     </header>
+  );
+}
+
+export type HeroAction = { label: string; href: string; newTab?: boolean };
+
+/**
+ * The first screen: navy, gradient headline accent, primary + outline buttons, and a
+ * main screenshot with a smaller one overlapping it (the smaller one hides on phones).
+ */
+export function DarkHero({
+  eyebrow,
+  title,
+  accent,
+  lead,
+  primary,
+  secondary,
+  main,
+  overlay,
+}: {
+  eyebrow: string;
+  title: string;
+  accent: string;
+  lead: ReactNode;
+  primary: HeroAction;
+  secondary?: HeroAction;
+  main: Screen;
+  overlay?: Screen;
+}) {
+  const linkProps = (action: HeroAction) =>
+    action.newTab ? { target: "_blank", rel: "noreferrer" } : {};
+
+  return (
+    <section className="dark-hero">
+      <div className="container dark-hero-grid">
+        <div className="dark-hero-copy">
+          <p className="pill">{eyebrow}</p>
+          <h1>
+            {title} <em>{accent}</em>
+          </h1>
+          <div className="dark-hero-lead">{lead}</div>
+          <div className="hero-actions">
+            <a className="button button-gradient" href={primary.href} {...linkProps(primary)}>
+              {primary.label}
+            </a>
+            {secondary ? (
+              <a className="button button-outline" href={secondary.href} {...linkProps(secondary)}>
+                {secondary.label}
+              </a>
+            ) : null}
+          </div>
+        </div>
+
+        <div className={`hero-shots${overlay ? "" : " hero-shots-single"}`}>
+          <HeroImage screen={main} className="hero-shot-main" />
+          {overlay ? <HeroImage screen={overlay} className="hero-shot-overlay" /> : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroImage({ screen, className }: { screen: Screen; className: string }) {
+  return (
+    /* eslint-disable-next-line @next/next/no-img-element -- static PNG, sized by width/height */
+    <img
+      className={className}
+      src={screen.src}
+      alt={screen.alt}
+      width={screen.width}
+      height={screen.height}
+      loading="eager"
+      decoding="async"
+    />
   );
 }
 
@@ -117,7 +199,7 @@ export function SectionHead({
   children?: ReactNode;
 }) {
   return (
-    <div className="section-head">
+    <div className="section-head reveal">
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {children ? <div className="section-lead">{children}</div> : null}
@@ -125,33 +207,24 @@ export function SectionHead({
   );
 }
 
-/** A cleared product still. Width and height are the file's pixel size, so nothing shifts on load. */
+/** A product screen below the first screen, in a light frame. */
 export function Screenshot({
-  src,
-  alt,
-  width,
-  height,
+  screen,
   caption,
-  priority = false,
 }: {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
+  screen: Screen;
   caption?: string;
-  priority?: boolean;
 }) {
   return (
-    <figure className="screenshot">
+    <figure className="screenshot reveal">
       <div className="screenshot-frame">
-        {/* Plain img on purpose: static PNGs, no image service needed on Netlify. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static PNG, sized by width/height */}
         <img
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={priority ? "eager" : "lazy"}
+          src={screen.src}
+          alt={screen.alt}
+          width={screen.width}
+          height={screen.height}
+          loading="lazy"
           decoding="async"
         />
       </div>

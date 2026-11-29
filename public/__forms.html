@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Form detection</title>
+  </head>
+  <body>
+    <!--
+      Netlify Forms detection file. Netlify reads this at deploy time to register the
+      "demo-request" form; the real form is app/_components/DemoRequestForm.tsx, which
+      POSTs to this path. Keep every field name here in step with that component, or
+      Netlify drops the missing fields.
+    -->
+    <form name="demo-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="demo-request" />
+      <input name="bot-field" />
+      <input name="site" />
+      <input name="name" />
+      <input name="hospital" />
+      <input name="city" />
+      <input name="beds" />
+      <select name="role">
+        <option value="Owner / Managing director">Owner / Managing director</option>
+        <option value="CFO / Finance head">CFO / Finance head</option>
+        <option value="Administrator">Administrator</option>
+        <option value="Insurance desk head">Insurance desk head</option>
+        <option value="Other">Other</option>
+      </select>
+      <input name="phone" type="tel" />
+      <input name="email" type="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
