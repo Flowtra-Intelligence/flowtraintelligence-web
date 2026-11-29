@@ -58,20 +58,9 @@ function Hero({ config }: { config: SiteConfig }) {
             <a className="button button-primary" href={config.contact.bookDemoHref}>
               Book a demo
             </a>
-            {config.demoUrl ? (
-              <a
-                className="button button-secondary"
-                href={config.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Try the live demo
-              </a>
-            ) : (
-              <a className="button button-secondary" href="#start">
-                Three ways to start
-              </a>
-            )}
+            <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
+              Try the live demo
+            </a>
           </div>
         </div>
 
@@ -93,10 +82,10 @@ function Hero({ config }: { config: SiteConfig }) {
       <div className="container hero-shot">
         <Screenshot
           src="/screens/v2/ri_home_needs_attention.png"
-          width={1046}
+          width={704}
           height={658}
           priority
-          alt="Flowtra insurance desk home: a 'needs attention' list of high-priority claims above tiles for active cases, urgent queries, denial warnings and the amount still stuck with payers."
+          alt="Flowtra insurance desk home: a 'needs attention' list of high-priority claims above tiles for active cases, urgent queries, unlinked queries and the amount still stuck with payers."
           caption="The insurance desk home on our demo hospital. Patients and amounts are invented."
         />
       </div>
@@ -702,11 +691,9 @@ function Contact({ config }: { config: SiteConfig }) {
           <a className="button button-primary" href={contact.bookDemoHref}>
             Book a demo
           </a>
-          {config.demoUrl ? (
-            <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
-              Try the live demo
-            </a>
-          ) : null}
+          <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
+            Try the live demo
+          </a>
           <p>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>

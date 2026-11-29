@@ -5,9 +5,9 @@
  * and the healthcare product site (healthcare.flowtraintelligence.com). Which one a
  * request gets is decided by `?site=`, then FLOWTRA_SITE_VARIANT, then the host name.
  *
- * Everything the owner has to supply (phone, video links, the live-demo link) comes
- * from environment variables. When one is unset, the page leaves that element out
- * rather than showing an invented value.
+ * Everything the owner has to supply (phone, video links) comes from environment
+ * variables. When one is unset, the page leaves that element out rather than showing
+ * an invented value. The live-demo link defaults to the hosted demo hospital.
  */
 import { headers } from "next/headers";
 
@@ -18,6 +18,8 @@ export type SearchParamsInput = Promise<Record<string, string | string[] | undef
 export const CONTACT_EMAIL = "contact@flowtraintelligence.com";
 
 const DEFAULT_COMPANY_URL = "https://flowtraintelligence.com";
+/** The hosted demo hospital (invented patients); opens without a sign-in. */
+const DEFAULT_DEMO_URL = "https://try.flowtra.app";
 
 export type VideoLink = { title: string; summary: string; url: string };
 
@@ -84,8 +86,8 @@ export function buildSiteConfig() {
     configuredVariant,
     companyUrl,
     healthcareUrl,
-    /** Secondary CTA only; shown when set (for example the hosted demo hospital). */
-    demoUrl: readEnv("FLOWTRA_DEMO_URL"),
+    /** "Try the live demo": a secondary CTA only; "Book a demo" stays primary. */
+    demoUrl: readEnv("FLOWTRA_DEMO_URL") ?? DEFAULT_DEMO_URL,
     contact: {
       email: CONTACT_EMAIL,
       bookDemoHref: mailto("Flowtra demo request"),

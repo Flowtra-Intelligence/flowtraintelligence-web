@@ -50,13 +50,13 @@ Set site-specific environment variables in Netlify:
 - `FLOWTRA_SITE_VARIANT=healthcare`
 - `FLOWTRA_COMPANY_URL=https://flowtraintelligence.com`
 - `FLOWTRA_HEALTHCARE_URL=https://healthcare.flowtraintelligence.com`
-- `FLOWTRA_DEMO_URL=<demo operational site url>`
 
 ### Optional, owner-supplied (either site)
 
-Each element is hidden when its variable is unset; nothing is invented.
+Except for the demo link, each element is hidden when its variable is unset; nothing is invented.
 
-- `FLOWTRA_DEMO_URL`: "Try the live demo" secondary button (the hosted demo hospital).
+- `FLOWTRA_DEMO_URL`: target of the "Try the live demo" secondary button (new tab). Defaults to
+  `https://try.flowtra.app`, the hosted demo hospital.
 - `FLOWTRA_CONTACT_PHONE`: phone and WhatsApp links, in international form (e.g. `+91 ...`).
 - `FLOWTRA_VIDEO_RI_OVERVIEW`, `FLOWTRA_VIDEO_PREAUTH_QUERIES`, `FLOWTRA_VIDEO_REVENUE_BOARD`,
   `FLOWTRA_VIDEO_HIS`: walkthrough links. With none set, the videos section shows an "ask us" line.
