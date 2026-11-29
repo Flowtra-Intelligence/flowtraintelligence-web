@@ -14,7 +14,7 @@ const NAV = [
 ];
 
 const PROOF = [
-  { title: "Proven at a real hospital", body: "Portal automation running on live insured claims." },
+  { title: "Proven at a real hospital", body: "Payer portal automation proven on real insured claims." },
   { title: "Hosted in India", body: "One database per hospital, on Microsoft Azure." },
   { title: "A person always submits", body: "Flowtra prepares; your staff check and send." },
   { title: "Live in about 4 weeks", body: "Starting with a free pilot on your own claims." },
