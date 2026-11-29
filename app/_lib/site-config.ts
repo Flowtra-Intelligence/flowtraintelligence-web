@@ -33,7 +33,7 @@ const VIDEO_SLOTS: { env: string; title: string; summary: string }[] = [
   {
     env: "FLOWTRA_VIDEO_PREAUTH_QUERIES",
     title: "Pre-auth and queries",
-    summary: "From the case file to an IHX draft, and a payer query answered with its documents.",
+    summary: "From the case file to a pre-auth draft on the payer portal, and a payer query answered with its documents.",
   },
   {
     env: "FLOWTRA_VIDEO_REVENUE_BOARD",
@@ -74,6 +74,16 @@ export function buildSiteConfig() {
     readEnv("FLOWTRA_HEALTHCARE_URL") ?? `${companyUrl}/?site=healthcare`,
   );
 
+  // The company page's founder block renders only when a name is set.
+  const founderName = readEnv("FLOWTRA_FOUNDER_NAME");
+  const founder = founderName
+    ? {
+        name: founderName,
+        title: readEnv("FLOWTRA_FOUNDER_TITLE"),
+        note: readEnv("FLOWTRA_FOUNDER_NOTE"),
+      }
+    : undefined;
+
   const phone = readEnv("FLOWTRA_CONTACT_PHONE");
   const phoneDigits = phone?.replace(/[^\d]/g, "");
 
@@ -97,6 +107,7 @@ export function buildSiteConfig() {
       whatsappHref: phoneDigits ? `https://wa.me/${phoneDigits}` : undefined,
     },
     videos,
+    founder,
   };
 }
 

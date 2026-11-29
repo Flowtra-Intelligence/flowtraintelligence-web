@@ -1,56 +1,139 @@
 /**
- * flowtraintelligence.com: the company site. Short on purpose; its job is to be
- * credible and send hospital visitors to the Flowtra Healthcare product site.
+ * flowtraintelligence.com: the company site. It answers who we are, why we exist and
+ * why a hospital can trust us, then sends visitors to the Flowtra Healthcare site.
  */
+import { SCREENS } from "../_lib/screens";
 import type { SiteConfig } from "../_lib/site-config";
-import { Screenshot, SectionHead, SiteFooter, SiteHeader } from "./SiteChrome";
+import { DarkHero, Screenshot, SectionHead, SiteFooter, SiteHeader } from "./SiteChrome";
 
 const NAV = [
+  { label: "Why Flowtra", href: "#why" },
+  { label: "What we believe", href: "#believe" },
   { label: "Product", href: "#product" },
-  { label: "How we build", href: "#principles" },
   { label: "Contact", href: "#contact" },
 ];
 
+const PROOF = [
+  { title: "Proven at a real hospital", body: "Portal automation running on live insured claims." },
+  { title: "Hosted in India", body: "One database per hospital, on Microsoft Azure." },
+  { title: "A person always submits", body: "Flowtra prepares; your staff check and send." },
+  { title: "Live in about 4 weeks", body: "Starting with a free pilot on your own claims." },
+];
+
+const BELIEFS = [
+  {
+    title: "Records and money that agree",
+    body: "The admission, the bill and the claim are one record. A bill is never edited; a correction is a new, numbered document, and the ledger only grows.",
+  },
+  {
+    title: "A person decides",
+    body: "Software reads the portal and the mail and prepares the work. A person confirms every AI suggestion and presses submit. Nothing goes to an insurer on its own.",
+  },
+  {
+    title: "Every amount traceable",
+    body: "Every figure on screen traces to the source it came from and when it was read. Where two sources disagree, you see both, not a tidy number that hides the gap.",
+  },
+];
+
+function Founder({ founder }: { founder: NonNullable<SiteConfig["founder"]> }) {
+  return (
+    <aside className="founder card reveal" aria-label="Founder">
+      <p className="micro-label">Founder</p>
+      <p className="founder-name">{founder.name}</p>
+      {founder.title ? <p className="founder-title">{founder.title}</p> : null}
+      {founder.note ? <p className="founder-note">{founder.note}</p> : null}
+    </aside>
+  );
+}
+
 export function CompanySite({ config }: { config: SiteConfig }) {
+  const { contact } = config;
   return (
     <div className="site-shell">
-      <SiteHeader
-        experience="company"
-        nav={NAV}
-        cta={{ label: "Flowtra Healthcare", href: config.healthcareUrl }}
-      />
+      <SiteHeader experience="company" nav={NAV} cta={{ label: "Book a demo", href: contact.bookDemoHref }} />
 
       <main id="top">
-        <section className="hero">
-          <div className="container hero-single">
-            <p className="eyebrow">Flowtra Intelligence</p>
-            <h1>Software for hospital revenue and operations.</h1>
-            <p className="hero-text">
-              Flowtra Intelligence builds Flowtra Healthcare for Indian private hospitals that
-              treat insured patients. It follows every insured claim until the money arrives, and runs
-              the hospital&apos;s front office, wards and billing on the same record.
+        <DarkHero
+          eyebrow="Software for Indian private hospitals"
+          title="Hospitals get paid."
+          accent="Patients go home on time."
+          lead={
+            <p>
+              Flowtra Healthcare follows every insured claim until the money arrives, clears
+              discharges against the IRDAI 3-hour rule, and runs the hospital on one record.
             </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href={config.healthcareUrl}>
-                Visit Flowtra Healthcare
-              </a>
-              <a className="button button-secondary" href="#contact">
-                Contact us
-              </a>
-            </div>
+          }
+          primary={{ label: "Book a demo", href: contact.bookDemoHref }}
+          secondary={{ label: "See Flowtra Healthcare", href: config.healthcareUrl }}
+          main={SCREENS.deskAttention}
+          overlay={SCREENS.readinessList}
+        />
+
+        <section className="proof-strip" aria-label="Why hospitals trust Flowtra">
+          <div className="container proof-grid">
+            {PROOF.map((item) => (
+              <div key={item.title} className="card proof-card reveal">
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+              </div>
+            ))}
           </div>
         </section>
 
-        <section id="product" className="section section-tint">
-          <div className="container product-card">
-            <div>
+        <section id="why" className="section">
+          <div className={`container why-grid${config.founder ? "" : " why-grid-single"}`}>
+            <div className="reveal">
+              <p className="eyebrow">Why we exist</p>
+              <h2>Money and discharge are where a hospital&apos;s day goes wrong.</h2>
+              <div className="prose">
+                <p>
+                  For an Indian private hospital, a large share of income comes through insurers
+                  and TPAs, and much of it waits there. Approvals come in below the bill, queries sit unanswered, and approved money goes unfollowed until someone
+                  notices. The cash is earned; it is simply stuck.
+                </p>
+                <p>
+                  The same gap shows at discharge. The patient is clinically ready to go home, but
+                  the insurance file is not financially ready: the final approval, the bill and the
+                  summary are each waiting on a different desk, and the family waits with them.
+                </p>
+                <p>
+                  We build software a hospital can count on for both: it does the repetitive portal
+                  and mail work, shows each desk what to do next, and leaves every decision with a
+                  person.
+                </p>
+              </div>
+            </div>
+            {config.founder ? <Founder founder={config.founder} /> : null}
+          </div>
+        </section>
+
+        <section id="believe" className="section section-tint">
+          <div className="container">
+            <SectionHead eyebrow="What we believe" title="Three rules every Flowtra screen follows." />
+            <ol className="belief-list">
+              {BELIEFS.map((belief, index) => (
+                <li key={belief.title} className="belief reveal">
+                  <span className="belief-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{belief.title}</h3>
+                  <p>{belief.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="product" className="section">
+          <div className="container product-card card">
+            <div className="reveal">
               <p className="micro-label">Our product</p>
               <h2>Flowtra Healthcare</h2>
               <ul className="checklist">
                 <li>
                   <strong>Revenue Intelligence:</strong> claims, pre-auth, queries and revenue control
-                  for the insurance desk, with the IHX work done by a Flowtra desktop and submitted by
-                  a person.
+                  for the insurance desk, with the payer portal work done by a Flowtra desktop and
+                  submitted by a person.
                 </li>
                 <li>
                   <strong>Flowtra HIS:</strong> registration, OPD, admission, wards, billing and
@@ -63,63 +146,42 @@ export function CompanySite({ config }: { config: SiteConfig }) {
               </ul>
               <div className="hero-actions">
                 <a className="button button-primary" href={config.healthcareUrl}>
-                  See what it does
+                  See Flowtra Healthcare
                 </a>
               </div>
             </div>
             <Screenshot
-              src="/screens/v2/ri_revenue_board.png"
-              width={1046}
-              height={668}
-              alt="The Flowtra Healthcare revenue board: insured stays with the amount at risk for each, and tiles for financial conflicts and stale sources."
-              caption="The revenue board on our demo hospital. Patients and amounts are invented."
+              screen={SCREENS.claims}
+              caption="The claims list on our demo hospital. Amounts are invented."
             />
           </div>
         </section>
 
-        <section id="principles" className="section">
-          <div className="container">
-            <SectionHead eyebrow="How we build" title="Records and money that agree, and people who stay in control." />
-            <div className="card-grid card-grid-3">
-              <article className="card">
-                <h3>One database per customer</h3>
-                <p>
-                  Each hospital&apos;s data sits in its own database on Microsoft Azure in India, never
-                  mixed with another&apos;s.
-                </p>
-              </article>
-              <article className="card">
-                <h3>A person decides</h3>
-                <p>
-                  AI helps read documents and mail; a person confirms every suggestion and presses
-                  submit. Nothing goes to an insurer on its own.
-                </p>
-              </article>
-              <article className="card">
-                <h3>Every amount traceable</h3>
-                <p>
-                  Every figure traces to the source it came from. Bills are never edited; corrections
-                  are new, numbered documents.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="section">
-          <div className="container contact-panel">
+        <section id="contact" className="section section-flush-top">
+          <div className="container contact-panel reveal">
             <div>
               <p className="eyebrow">Contact</p>
               <h2>Talk to us.</h2>
-              <p>Product conversations, pilots and partnerships.</p>
+              <p>A 30-minute demo on our demo hospital, then a pilot on your own insured claims.</p>
             </div>
             <div className="contact-box">
-              <a className="button button-primary" href={`mailto:${config.contact.email}`}>
-                {config.contact.email}
+              <a className="button button-primary" href={contact.bookDemoHref}>
+                Book a demo
               </a>
-              {config.contact.phone && config.contact.phoneHref ? (
+              <p>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </p>
+              {contact.phone && contact.phoneHref ? (
                 <p>
-                  <a href={config.contact.phoneHref}>{config.contact.phone}</a>
+                  <a href={contact.phoneHref}>{contact.phone}</a>
+                  {contact.whatsappHref ? (
+                    <>
+                      {" · "}
+                      <a href={contact.whatsappHref} target="_blank" rel="noreferrer">
+                        WhatsApp
+                      </a>
+                    </>
+                  ) : null}
                 </p>
               ) : null}
             </div>
@@ -127,10 +189,7 @@ export function CompanySite({ config }: { config: SiteConfig }) {
         </section>
       </main>
 
-      <SiteFooter
-        experience="company"
-        siblingSite={{ label: "Flowtra Healthcare", href: config.healthcareUrl }}
-      />
+      <SiteFooter experience="company" siblingSite={{ label: "Flowtra Healthcare", href: config.healthcareUrl }} />
     </div>
   );
 }
