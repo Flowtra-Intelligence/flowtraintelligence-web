@@ -25,6 +25,7 @@ export function LegalPage({
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="brand-lockup" aria-label="Flowtra Intelligence home">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
             <img
               src="/flowtra-intelligence-company-logo.png"
               alt=""
