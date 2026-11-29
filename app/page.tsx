@@ -3,7 +3,7 @@ import { CompanySite } from "./_components/CompanySite";
 import { HealthcareSite } from "./_components/HealthcareSite";
 import {
   buildSiteConfig,
-  detectExperience,
+  resolveSite,
   type Experience,
   type SearchParamsInput,
 } from "./_lib/site-config";
@@ -39,7 +39,7 @@ export async function generateMetadata({
 }: {
   searchParams: SearchParamsInput;
 }): Promise<Metadata> {
-  const experience = await detectExperience(searchParams);
+  const { experience } = await resolveSite(searchParams);
   const config = buildSiteConfig();
   const url = experience === "healthcare" ? config.healthcareUrl : config.companyUrl;
   const seo = SEO[experience];
@@ -69,9 +69,9 @@ export async function generateMetadata({
 }
 
 export default async function Home({ searchParams }: { searchParams: SearchParamsInput }) {
-  const experience = await detectExperience(searchParams);
-  const config = buildSiteConfig();
-  return experience === "healthcare" ? (
+  const site = await resolveSite(searchParams);
+  const config = buildSiteConfig(site);
+  return site.experience === "healthcare" ? (
     <HealthcareSite config={config} />
   ) : (
     <CompanySite config={config} />

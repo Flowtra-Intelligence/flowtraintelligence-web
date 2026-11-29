@@ -66,3 +66,18 @@ Except for the demo link, each element is hidden when its variable is unset; not
   founder block beside "Why we exist" on the company page. Hidden unless the name is set.
 
 Without `FLOWTRA_COMPANY_URL`, links fall back to `https://flowtraintelligence.com`.
+
+## Demo request form
+
+Every "Book a demo" button links to `/book-demo`, a form that submits to Netlify Forms (form
+name `demo-request`). `public/__forms.html` declares the form for Netlify's deploy-time
+detection; keep its field names in step with `app/_components/DemoRequestForm.tsx`.
+Submissions only work on Netlify, not on a local server.
+
+To email each submission to contact@flowtraintelligence.com, in the Netlify dashboard for
+each site:
+
+1. If form detection is off: Forms > Enable form detection, then redeploy.
+2. Site configuration > Notifications > Emails and webhooks > Form submission notifications >
+   Add notification > Email notification.
+3. Form: `demo-request`. Email: contact@flowtraintelligence.com. Save.

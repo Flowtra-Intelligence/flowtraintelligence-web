@@ -49,29 +49,34 @@ export function SiteHeader({
       <div className="container header-inner">
         <BrandLockup experience={experience} />
 
-        <nav className="site-nav" aria-label="Primary">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        {/* Pages without sections (the demo form) pass an empty nav: no links, no menu. */}
+        {nav.length > 0 ? (
+          <nav className="site-nav" aria-label="Primary">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
 
         <div className="header-actions">
           <a className="button button-light button-small" href={cta.href}>
             {cta.label}
           </a>
           {/* Small screens: the section links fold into a native disclosure menu (no script). */}
-          <details className="mobile-menu">
-            <summary aria-label="Open menu">Menu</summary>
-            <nav aria-label="Sections">
-              {nav.map((item) => (
-                <a key={item.href} href={item.href}>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </details>
+          {nav.length > 0 ? (
+            <details className="mobile-menu">
+              <summary aria-label="Open menu">Menu</summary>
+              <nav aria-label="Sections">
+                {nav.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          ) : null}
         </div>
       </div>
     </header>
