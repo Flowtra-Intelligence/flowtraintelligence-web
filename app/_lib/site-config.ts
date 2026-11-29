@@ -1,0 +1,118 @@
+/**
+ * Runtime configuration for the public site.
+ *
+ * One deployment serves two experiences: the company site (flowtraintelligence.com)
+ * and the healthcare product site (healthcare.flowtraintelligence.com). Which one a
+ * request gets is decided by `?site=`, then FLOWTRA_SITE_VARIANT, then the host name.
+ *
+ * Everything the owner has to supply (phone, video links, the live-demo link) comes
+ * from environment variables. When one is unset, the page leaves that element out
+ * rather than showing an invented value.
+ */
+import { headers } from "next/headers";
+
+export type Experience = "company" | "healthcare";
+
+export type SearchParamsInput = Promise<Record<string, string | string[] | undefined>>;
+
+export const CONTACT_EMAIL = "contact@flowtraintelligence.com";
+
+const DEFAULT_COMPANY_URL = "https://flowtraintelligence.com";
+
+export type VideoLink = { title: string; summary: string; url: string };
+
+/** Walkthrough videos the site knows about. Each renders only when its URL is set. */
+const VIDEO_SLOTS: { env: string; title: string; summary: string }[] = [
+  {
+    env: "FLOWTRA_VIDEO_RI_OVERVIEW",
+    title: "Revenue Intelligence overview",
+    summary: "The insurance desk's day: what needs attention, the claims list and the work queue.",
+  },
+  {
+    env: "FLOWTRA_VIDEO_PREAUTH_QUERIES",
+    title: "Pre-auth and queries",
+    summary: "From the case file to an IHX draft, and a payer query answered with its documents.",
+  },
+  {
+    env: "FLOWTRA_VIDEO_REVENUE_BOARD",
+    title: "Revenue board",
+    summary: "Every insured stay as one story, with each amount traced to its source.",
+  },
+  {
+    env: "FLOWTRA_VIDEO_HIS",
+    title: "Flowtra HIS journeys",
+    summary: "Registration, OPD, admission, ward, billing and discharge on one record.",
+  },
+];
+
+function readEnv(name: string): string | undefined {
+  const value = process.env[name]?.trim();
+  return value ? value : undefined;
+}
+
+function trimTrailingSlash(value: string): string {
+  return value.replace(/\/+$/, "");
+}
+
+function readSingle(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function mailto(subject: string): string {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
+
+export function buildSiteConfig() {
+  const variant = readEnv("FLOWTRA_SITE_VARIANT");
+  const configuredVariant: Experience | undefined =
+    variant === "healthcare" || variant === "company" ? variant : undefined;
+
+  const companyUrl = trimTrailingSlash(readEnv("FLOWTRA_COMPANY_URL") ?? DEFAULT_COMPANY_URL);
+  const healthcareUrl = trimTrailingSlash(
+    readEnv("FLOWTRA_HEALTHCARE_URL") ?? `${companyUrl}/?site=healthcare`,
+  );
+
+  const phone = readEnv("FLOWTRA_CONTACT_PHONE");
+  const phoneDigits = phone?.replace(/[^\d]/g, "");
+
+  const videos: VideoLink[] = VIDEO_SLOTS.flatMap((slot) => {
+    const url = readEnv(slot.env);
+    return url ? [{ title: slot.title, summary: slot.summary, url }] : [];
+  });
+
+  return {
+    configuredVariant,
+    companyUrl,
+    healthcareUrl,
+    /** Secondary CTA only; shown when set (for example the hosted demo hospital). */
+    demoUrl: readEnv("FLOWTRA_DEMO_URL"),
+    contact: {
+      email: CONTACT_EMAIL,
+      bookDemoHref: mailto("Flowtra demo request"),
+      walkthroughHref: mailto("Flowtra walkthrough video"),
+      phone,
+      phoneHref: phoneDigits ? `tel:+${phoneDigits}` : undefined,
+      whatsappHref: phoneDigits ? `https://wa.me/${phoneDigits}` : undefined,
+    },
+    videos,
+  };
+}
+
+export type SiteConfig = ReturnType<typeof buildSiteConfig>;
+
+export async function detectExperience(searchParamsInput: SearchParamsInput): Promise<Experience> {
+  const forced = readSingle((await searchParamsInput).site)?.toLowerCase();
+  if (forced === "healthcare" || forced === "company") {
+    return forced;
+  }
+
+  const { configuredVariant } = buildSiteConfig();
+  if (configuredVariant) {
+    return configuredVariant;
+  }
+
+  const requestHeaders = await headers();
+  const host = (requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "")
+    .toLowerCase();
+  return host.startsWith("healthcare.") ? "healthcare" : "company";
+}
