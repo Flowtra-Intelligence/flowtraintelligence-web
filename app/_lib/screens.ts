@@ -5,8 +5,10 @@
  * - screens/demo: captured from the public demo hospital (try.flowtra.app) at 2x,
  *   cropped to the panel shown and saved as WebP; no cursor, no tenant name, invented
  *   patients only.
- * - screens/v2: HIS stills from the recorded demo video (privacy-cleared, invented
- *   patients). The HIS screens are not reachable from the public demo account.
+ * - screens/v2: stills from the recorded demo videos (privacy-cleared, invented
+ *   patients, no cursor). The HIS screens are not reachable from the public demo
+ *   account; RI stills taken from the video use the payer-neutral wording, which the
+ *   earlier demo captures predate.
  *
  * Never add a screen that shows developer wording, a real hospital, patient or staff
  * name, or a tenant name.
@@ -33,9 +35,9 @@ export const SCREENS = {
     alt: "The claims list: each claim's story in plain words, the amount at risk, how long it has waited, and an Open claim link.",
   },
   caseFile: {
-    src: "/screens/demo/demo_case_file.webp",
-    width: 1600,
-    height: 1343,
+    src: "/screens/v2/ri_case_file.png",
+    width: 1060,
+    height: 1050,
     alt: "A case file with Pre-auth, Enhancement, Query reply and Claim steps, a to-do list sorted into 'Fix before submitting', 'Likely insurer query' and 'More coverage', and a pre-auth panel that prepares a draft on the payer portal for staff to submit.",
   },
   preauthDraft: {
