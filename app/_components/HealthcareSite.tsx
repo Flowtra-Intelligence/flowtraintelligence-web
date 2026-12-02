@@ -88,7 +88,7 @@ function Hero({ config }: { config: SiteConfig }) {
         <p>
           Every insured rupee, followed from pre-auth to payment. By day 30 of a free pilot, your
           finance head gets one page built from your own payer portals and payer mail: approved
-          but not settled, settled with no payment word yet, and deductions, by payer and by age.
+          but not settled, settled with no payment advice yet, and deductions, by payer and by age.
           The report is yours to keep, whatever you decide.
         </p>
       }
@@ -151,7 +151,7 @@ function Pilot({ config }: { config: SiteConfig }) {
             {
               title: "Day 30",
               detail:
-                "Your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment word yet, and deductions, by payer and by age.",
+                "Your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
             },
             {
               title: "Day 60",

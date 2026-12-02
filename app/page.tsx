@@ -21,7 +21,7 @@ const SEO: Record<
   healthcare: {
     title: "Flowtra Healthcare | Your stuck-money report in 30 days, free",
     description:
-      "A free 60-day pilot for Indian private hospitals: by day 30, a one-page report from your own payer portals and payer mail of what is approved but not settled, settled with no payment word yet, and deducted, by payer and by age. Flowtra drafts; your staff submit.",
+      "A free 60-day pilot for Indian private hospitals: by day 30, a one-page report from your own payer portals and payer mail of what is approved but not settled, settled with no payment advice yet, and deducted, by payer and by age. Flowtra drafts; your staff submit.",
     image: OG_IMAGE,
     imageAlt: "Flowtra insurance desk home with claims that need attention",
   },
