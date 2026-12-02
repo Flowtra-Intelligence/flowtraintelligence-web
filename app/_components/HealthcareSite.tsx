@@ -66,7 +66,7 @@ const OUTCOMES = [
     body: "Claimed, approved, settled and paid on every insured claim, read from your payer portals and payer mail.",
   },
   {
-    title: "Discharge approvals chased against the 3-hour clock",
+    title: "Discharge approvals watched against the 3-hour clock",
     body: "When the payer portal shows a final approval requested, the insurance desk gets one task, timed against IRDAI's 3-hour window.",
   },
   {
@@ -116,13 +116,14 @@ function Hero({ config }: { config: SiteConfig }) {
     <DarkHero
       eyebrow="Flowtra Healthcare · Free 60-day pilot"
       title="Your stuck-money report"
-      accent="in 30 days, free."
+      accent="within days, free."
       lead={
         <p>
-          Every insured rupee, followed from pre-auth to payment. By day 30 of a free pilot, your
-          finance head gets one page built from your own payer portals and payer mail: approved
-          but not settled, settled with no payment advice yet, and deductions, by payer and by age.
-          The report is yours to keep, whatever you decide.
+          Every insured rupee, followed from pre-auth to payment. Within days of connecting your
+          payer portals and payer mail, Flowtra reads back through their history, so you do not
+          wait for new claims. Your finance head gets one page: approved but not settled, settled
+          with no payment advice yet, and deductions, by payer and by age. It starts a free pilot,
+          and the report is yours to keep, whatever you decide.
         </p>
       }
       primary={{ label: "Get your stuck-money report", href: config.contact.bookDemoHref }}
@@ -179,7 +180,7 @@ function Problem() {
               "Deductions at settlement, with the reasons sitting on a payer portal or in a mail nobody reopens.",
               "The payer has settled the claim, but no word of payment has come. It looks closed, so nobody chases it.",
               "Payer queries wait for an answer while the documents sit in another system.",
-              "The insurance desk works across payer portals, the payer mailbox, the Hospital HIS and spreadsheets. Each gap is small on one claim, and nobody adds them up.",
+              "The insurance desk works across payer portals, the payer mailbox, the Hospital HIS and spreadsheets. Each gap is small on one claim, and nobody adds them up per payer, every week.",
             ]}
           />
         </div>
@@ -205,14 +206,13 @@ function Pilot({ config }: { config: SiteConfig }) {
           label="The pilot, week by week"
           steps={[
             {
-              title: "Week 1",
+              title: "Within days",
               detail:
-                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in, and agree in writing what we will measure.",
+                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in. It reads back through their history, and your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
             },
             {
-              title: "Day 30",
-              detail:
-                "Your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
+              title: "Week 1",
+              detail: "We agree in writing what we will measure, and record where you start.",
             },
             {
               title: "Day 60",
@@ -396,7 +396,7 @@ function RevenueIntelligence() {
                 <><strong>Approved, not settled:</strong> the payer approved, and nothing has moved since.</>,
                 <><strong>Settled, not paid:</strong> the payer&apos;s own record says settled, but no payment has been reported. These look closed, so they are never chased.</>,
                 <><strong>Recoverable:</strong> what the payer paid below its own approval, after TDS, claim by claim, with a follow-up status.</>,
-                "Each list shows ageing, so the oldest money is easy to find. These lists are what the day-30 stuck-money report is made from.",
+                "Each list shows ageing, so the oldest money is easy to find. These lists are what the stuck-money report is made from.",
               ]}
             />
           </FeatureRow>
@@ -727,7 +727,7 @@ function GettingStarted() {
               items={[
                 "Creates your hospital in Flowtra, with its own database, and switches on the parts you use.",
                 "Sets your number series, bill heading, control level, deposit rule and room-day rule from your answers.",
-                "Installs the Flowtra desktop on the insurance desk PCs and connects the payer portals and the payer mailbox.",
+                "Installs the Flowtra desktop on the insurance desk PCs and connects your payer portals and the payer mailbox.",
                 "Gives your administrator the first supervisor's sign-in code, in person or by phone.",
               ]}
             />
@@ -805,7 +805,7 @@ function Contact({ config }: { config: SiteConfig }) {
       <div className="container contact-panel">
         <div>
           <p className="eyebrow">Next steps</p>
-          <h2>Your stuck-money report in 30 days, free.</h2>
+          <h2>Your stuck-money report within days, free.</h2>
           <ol className="next-steps">
             <li>
               <strong>A date to connect the Flowtra desktop</strong> to your payer portals and payer
@@ -814,7 +814,7 @@ function Contact({ config }: { config: SiteConfig }) {
             </li>
             <li>
               <strong>The free 60-day pilot on your own insured claims:</strong> your stuck-money
-              report by day 30, and your decision on day 60.
+              report within days of connecting, and your decision on day 60.
             </li>
             <li>
               If the whole-hospital system fits, we plan the HIS move with you, desk by desk.
