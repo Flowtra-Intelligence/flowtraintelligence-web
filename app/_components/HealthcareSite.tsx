@@ -8,7 +8,9 @@
  *   never say "bank credit" or "money in your bank". Bank matching is roadmap only.
  * - No statistics, customer names, quotes or results, and no prices ("pricing on request").
  * - "Payer" and "payer portal", not a portal vendor's name; "Hospital HIS" for theirs.
- * - Roadmap items appear only under the clearly labelled roadmap block in Videos.
+ * - Roadmap items appear only under the clearly labelled roadmap block in Videos. The
+ *   "Where we are going" block under the outcomes is direction only: labelled as not yet all
+ *   built, no named future features and no dates.
  * Product images come from app/_lib/screens.ts (demo captures and cleared HIS stills).
  */
 import type { ReactNode } from "react";
@@ -54,6 +56,37 @@ const ROADMAP = [
   },
 ];
 
+/**
+ * The four outcomes, in the owner-reviewer's wording (2 Dec 2026). Each detail repeats a claim
+ * this page already makes in its own section; add nothing here that the section does not say.
+ */
+const OUTCOMES = [
+  {
+    title: "Insured money followed to payment",
+    body: "Claimed, approved, settled and paid on every insured claim, read from your payer portals and payer mail.",
+  },
+  {
+    title: "Discharge approvals chased against the 3-hour clock",
+    body: "When the payer portal shows a final approval requested, the insurance desk gets one task, timed against IRDAI's 3-hour window.",
+  },
+  {
+    title: "Less reading and re-typing at the desk",
+    body: "Flowtra reads payer mail and documents and drafts; a person confirms every suggestion and always submits.",
+  },
+  {
+    title: "Every desk on the same case",
+    body: "Each insured admission has one case file, with its documents and payer mail linked to the patient and the claim.",
+  },
+];
+
+/** Direction, not product: the aims the owner-reviewer set (2 Dec 2026). Never present tense. */
+const DIRECTION_AIMS = [
+  "No insured rupee lost track of",
+  "No discharge held by paperwork",
+  "Desks working from one case",
+  "Intelligence that learns your hospital",
+];
+
 function Checklist({ items }: { items: ReactNode[] }) {
   return (
     <ul className="checklist">
@@ -97,6 +130,34 @@ function Hero({ config }: { config: SiteConfig }) {
       main={SCREENS.deskAttention}
       overlay={SCREENS.readinessList}
     />
+  );
+}
+
+/** Under the hero: what a hospital gets today, then where the product is headed. */
+function Outcomes() {
+  return (
+    <section id="outcomes" className="section">
+      <div className="container">
+        <SectionHead eyebrow="What Flowtra does" title="Four outcomes for your hospital." />
+
+        <div className="card-grid card-grid-2">
+          {OUTCOMES.map((outcome) => (
+            <article key={outcome.title} className="card">
+              <h3>{outcome.title}</h3>
+              <p>{outcome.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="coming-next">
+          <h3>Where we are going · Direction, not yet all built</h3>
+          <article className="card">
+            <h4>One record for every insured patient, from admission to payment.</h4>
+            <Checklist items={DIRECTION_AIMS} />
+          </article>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -797,6 +858,7 @@ export function HealthcareSite({ config }: { config: SiteConfig }) {
       <SiteHeader experience="healthcare" nav={NAV} cta={{ label: "Book a demo", href: config.contact.bookDemoHref }} />
       <main id="top">
         <Hero config={config} />
+        <Outcomes />
         <Problem />
         <Pilot config={config} />
         <WaysToStart config={config} />
