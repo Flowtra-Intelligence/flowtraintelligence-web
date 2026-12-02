@@ -19,9 +19,9 @@ const SEO: Record<
   { title: string; description: string; image: string; imageAlt: string }
 > = {
   healthcare: {
-    title: "Flowtra Healthcare | Insurance revenue and HIS for hospitals",
+    title: "Flowtra Healthcare | Your stuck-money report in 30 days, free",
     description:
-      "Flowtra follows every insured claim for Indian private hospitals: pre-auth, payer queries and payer portal work drafted for your staff to submit, and every rupee traced to its source. Add Flowtra HIS for OP, IP, billing and discharge on one record.",
+      "A free 60-day pilot for Indian private hospitals: by day 30, a one-page report from your own payer portals and payer mail of what is approved but not settled, settled with no payment word yet, and deducted, by payer and by age. Flowtra drafts; your staff submit.",
     image: OG_IMAGE,
     imageAlt: "Flowtra insurance desk home with claims that need attention",
   },

@@ -1,8 +1,14 @@
 /**
  * healthcare.flowtraintelligence.com: the product site for Flowtra Healthcare.
  *
- * Copy follows the approved offerings deck (_claude-handoff/marketing/DECK-CONTENT.md,
- * slides 1-15). Claim only what is live; when the deck changes, change this file with it.
+ * Copy follows the published sales deck (overview v13, "Your stuck-money report in 30
+ * days, free"). Claim only what is live; when the deck changes, change this file with it.
+ * Honesty rules the deck sets and this page keeps:
+ * - "Paid" is what the payer reports (advice, UTR, mail). Flowtra does not read the bank;
+ *   never say "bank credit" or "money in your bank". Bank matching is roadmap only.
+ * - No statistics, customer names, quotes or results, and no prices ("pricing on request").
+ * - "Payer" and "payer portal", not a portal vendor's name; "Hospital HIS" for theirs.
+ * - Roadmap items appear only under the clearly labelled roadmap block in Videos.
  * Product images come from app/_lib/screens.ts (demo captures and cleared HIS stills).
  */
 import type { ReactNode } from "react";
@@ -11,12 +17,41 @@ import type { SiteConfig } from "../_lib/site-config";
 import { DarkHero, Screenshot, SectionHead, SiteFooter, SiteHeader } from "./SiteChrome";
 
 const NAV = [
+  { label: "Free pilot", href: "#pilot" },
   { label: "Ways to start", href: "#start" },
   { label: "Revenue Intelligence", href: "#revenue-intelligence" },
   { label: "HIS", href: "#his" },
   { label: "Discharge", href: "#discharge" },
   { label: "Data and privacy", href: "#data" },
   { label: "Getting started", href: "#getting-started" },
+];
+
+/** The deck's "Future enhancements" slide. Roadmap only, never described as live. */
+const ROADMAP = [
+  {
+    title: "Ask Flowtra",
+    body: "Ask about a case file in plain words, such as where it stands or what is holding it, and get an answer that cites the payer portal page, mail or document it came from, within your own permissions.",
+  },
+  {
+    title: "Learning your hospital",
+    body: "Today Flowtra learns in a limited, safe way, from your team's corrections and from payer senders once the evidence is reliable. A trained model for each hospital is on the roadmap.",
+  },
+  {
+    title: "De-identified learning across hospitals",
+    body: "A shared model that learns only de-identified patterns, such as how a payer behaves or why queries are raised. Never patient records, and only with the hospital's consent.",
+  },
+  {
+    title: "Bank statement matching",
+    body: "Reading your bank statement against what payer portals and payer mail report. Today Flowtra does not read the bank; “paid” is what the payer reports.",
+  },
+  {
+    title: "Money held by queries",
+    body: "Money held by open queries and missing documents, shown in rupees, claim by claim.",
+  },
+  {
+    title: "Source agreement on every figure",
+    body: "Every figure marked: sources agree, sources conflict, or one source only.",
+  },
 ];
 
 function Checklist({ items }: { items: ReactNode[] }) {
@@ -46,17 +81,18 @@ function FlowSteps({ steps, label }: { steps: { title: string; detail?: string }
 function Hero({ config }: { config: SiteConfig }) {
   return (
     <DarkHero
-      eyebrow="Flowtra Healthcare"
-      title="Revenue and operations for hospitals that treat"
-      accent="insured patients."
+      eyebrow="Flowtra Healthcare · Free 60-day pilot"
+      title="Your stuck-money report"
+      accent="in 30 days, free."
       lead={
         <p>
-          Flowtra follows every insured claim until the money arrives. For hospitals that want
-          it, Flowtra HIS also runs registration, OPD, wards and billing on the same record, so
-          the admission, the bill and the claim are one story.
+          Every insured rupee, followed from pre-auth to payment. By day 30 of a free pilot, your
+          finance head gets one page built from your own payer portals and payer mail: approved
+          but not settled, settled with no payment word yet, and deductions, by payer and by age.
+          The report is yours to keep, whatever you decide.
         </p>
       }
-      primary={{ label: "Book a demo", href: config.contact.bookDemoHref }}
+      primary={{ label: "Get your stuck-money report", href: config.contact.bookDemoHref }}
       secondary={{ label: "Try the live demo", href: config.demoUrl, newTab: true }}
       main={SCREENS.deskAttention}
       overlay={SCREENS.readinessList}
@@ -70,7 +106,7 @@ function Problem() {
       <div className="container problem-grid">
         <div className="reveal">
           <p className="eyebrow">The problem</p>
-          <h2>Cash stuck in insured claims</h2>
+          <h2>Where insured money gets stuck</h2>
           <p className="note">
             Screens on this page come from our demo hospital. Patients and amounts are invented.
           </p>
@@ -78,14 +114,63 @@ function Problem() {
         <div className="card reveal">
           <Checklist
             items={[
-              "Approvals come in lower than the bill; deductions go unexplained.",
-              "TPA queries wait for an answer while the documents sit in another system.",
-              "A rejection arrives weeks later; approved money is not followed until someone notices.",
-              "The insurance desk works across payer portals, TPA mails, the HIS and spreadsheets. Nobody sees the whole picture.",
-              "At discharge, the patient waits on the final approval, the bill and the summary, and nobody knows which one is holding things up.",
+              "The claim is approved below the bill, and it is often seen at discharge, when it is late to ask for more.",
+              "Deductions at settlement, with the reasons sitting on a payer portal or in a mail nobody reopens.",
+              "The payer has settled the claim, but no word of payment has come. It looks closed, so nobody chases it.",
+              "Payer queries wait for an answer while the documents sit in another system.",
+              "The insurance desk works across payer portals, the payer mailbox, the Hospital HIS and spreadsheets. Each gap is small on one claim, and nobody adds them up.",
             ]}
           />
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** The offer, as the deck's pilot slide states it. Never print a price here. */
+function Pilot({ config }: { config: SiteConfig }) {
+  return (
+    <section id="pilot" className="section">
+      <div className="container">
+        <SectionHead eyebrow="The offer" title="The free 60-day pilot.">
+          <p>
+            Revenue Intelligence at your insurance desk, on your own insured claims, free for 60
+            days. Your Hospital HIS is not touched. We are a new company with no customer results
+            to show you, so we ask to be judged on yours.
+          </p>
+        </SectionHead>
+
+        <FlowSteps
+          label="The pilot, week by week"
+          steps={[
+            {
+              title: "Week 1",
+              detail:
+                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in, and agree in writing what we will measure.",
+            },
+            {
+              title: "Day 30",
+              detail:
+                "Your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment word yet, and deductions, by payer and by age.",
+            },
+            {
+              title: "Day 60",
+              detail: "You decide: continue, or stop and pay nothing.",
+            },
+          ]}
+        />
+
+        <p className="note">
+          The report shows what your payers report and say. &ldquo;Paid&rdquo; means the payer
+          has reported the payment (a payment advice, a UTR or a mail). Flowtra does not read your
+          bank statement; it is not a bank reconciliation.
+        </p>
+
+        <p className="pricing-line">
+          After the pilot: one flat monthly fee set by hospital size, with no charge per claim, per
+          user or per desk. Pricing on request.{" "}
+          <a href={config.contact.bookDemoHref}>Get your stuck-money report</a>.
+        </p>
       </div>
     </section>
   );
@@ -181,7 +266,7 @@ function RevenueIntelligence() {
   return (
     <section id="revenue-intelligence" className="section">
       <div className="container">
-        <SectionHead eyebrow="Revenue Intelligence" title="One list for the insurance desk, from pre-auth to the bank credit.">
+        <SectionHead eyebrow="Revenue Intelligence" title="One claim, followed from pre-auth to payment.">
           <p>
             The claim list is built from what the Flowtra desktop reads on payer portals and in the
             payer mailbox. The desk opens Flowtra and sees what to do first, not a report.
@@ -222,8 +307,35 @@ function RevenueIntelligence() {
             <Checklist
               items={[
                 "Every field shows where its value came from, and Flowtra records who changed it.",
-                "Every insurer and TPA mail lands in one inbox, linked to its patient and claim.",
+                "Every payer mail lands in one inbox, linked to its patient and claim.",
                 "Write the reply, attach documents from the patient's record and save it as a draft. A supervisor approves web replies before anything is drafted for the payer.",
+              ]}
+            />
+          </FeatureRow>
+
+          <FeatureRow
+            eyebrow="After discharge"
+            title="The Settlement card: four amounts, every gap named in rupees."
+          >
+            <Checklist
+              items={[
+                <>Each claim shows <strong>claimed, approved, settled and paid</strong> side by side, and names the gap between each pair in rupees, split by cause: not approved, denied, co-pay, discount, TDS withheld, settled but not yet paid.</>,
+                <>Anything the payer did not explain reads <strong>&ldquo;Unexplained&rdquo;</strong>, so someone can decide what to contest.</>,
+                <>&ldquo;Paid&rdquo; means the payer reports the payment, from a payment advice or a payer mail, with its source shown. A typed advice needs the UTR and shows who entered it. Flowtra does not read your bank account.</>,
+              ]}
+            />
+          </FeatureRow>
+
+          <FeatureRow
+            eyebrow="Follow-up lists"
+            title="Three follow-up lists, oldest money first."
+          >
+            <Checklist
+              items={[
+                <><strong>Approved, not settled:</strong> the payer approved, and nothing has moved since.</>,
+                <><strong>Settled, not paid:</strong> the payer&apos;s own record says settled, but no payment has been reported. These look closed, so they are never chased.</>,
+                <><strong>Recoverable:</strong> what the payer paid below its own approval, after TDS, claim by claim, with a follow-up status.</>,
+                "Each list shows ageing, so the oldest money is easy to find. These lists are what the day-30 stuck-money report is made from.",
               ]}
             />
           </FeatureRow>
@@ -235,10 +347,10 @@ function RevenueIntelligence() {
             <Checklist
               items={[
                 <><strong>Revenue Episodes</strong> join every source about one insured stay into one story: the claim on the payer portal, the billing record and the payer&apos;s mail.</>,
-                <>When the sources disagree, Flowtra flags a <strong>data issue</strong> for review instead of quietly picking one.</>,
+                <>When the sources disagree, Flowtra flags a <strong>data issue</strong> and shows both instead of quietly picking one.</>,
+                <>The same claim on the payer portal and in payer mail is linked and counted once; a person can undo a wrong link.</>,
                 <>Sources not read recently are marked <strong>stale</strong>, not trusted.</>,
-                "Each stay shows what is pending and the next safe step, for example tracking the remittance until the bank credit is confirmed.",
-                <><strong>Finance</strong> and <strong>Insights</strong> roll the same data up for the CFO and owner: claimed, approved, settled, receivables by age and by payer, and where money is blocked.</>,
+                <><strong>Finance</strong> and <strong>Insights</strong> roll the same data up for the CFO and owner: claimed, approved, settled, receivables by age and by payer, and where money is stuck.</>,
               ]}
             />
           </FeatureRow>
@@ -254,9 +366,10 @@ function DesktopSection() {
       <div className="container">
         <SectionHead eyebrow="The Flowtra desktop" title="The desktop does the payer portal work. Your staff check and submit.">
           <p>
-            We automate the typing, not the decision. A Flowtra desktop at the hospital, signed in to
-            the payer portals (IHX today), reads claim status from the portals and payer mail for
-            you, and prepares drafts. A person always presses submit, and the record shows who did.
+            We automate the reading and the typing, not the decision. A Flowtra desktop at the
+            hospital, signed in to your payer portals by your own staff, reads claim status from the
+            portals and payer mail for you, and prepares drafts. A person always presses submit, and
+            the record shows who did.
           </p>
         </SectionHead>
 
@@ -282,7 +395,7 @@ function DesktopSection() {
               <><strong>Pre-auth:</strong> the desk prepares it on the web; the desktop fills the pre-auth form on the payer portal and saves it there as a draft; your staff submit it.</>,
               <><strong>Query replies:</strong> the desktop saves the reply as a draft in payer mail or on the payer portal.</>,
               <><strong>Your staff check the draft and submit it.</strong></>,
-              <><strong>Automation health</strong> shows the supervisor whether each robot is running, waiting or needs attention. If the desktop is off or the session drops, the work waits in a queue.</>,
+              <><strong>Automation health</strong> shows the supervisor whether each automated task is running, waiting or needs attention. If the desktop is off or the session drops, the work waits in a queue.</>,
             ]}
           />
         </FeatureRow>
@@ -399,7 +512,7 @@ function DischargeSection() {
             />
             <p className="note">
               The 3-hour task runs from what the Flowtra desktop reads on the payer portal, so it works for
-              hospitals on their own HIS too. The readiness list is part of Flowtra HIS.
+              hospitals on their own Hospital HIS too. The readiness list is part of Flowtra HIS.
             </p>
           </div>
         </div>
@@ -450,17 +563,17 @@ function OwnHisSection() {
   return (
     <section id="own-his" className="section section-tint">
       <div className="container">
-        <SectionHead eyebrow="Works alongside your own HIS" title="You don't have to change your HIS.">
+        <SectionHead eyebrow="Works alongside your Hospital HIS" title="You don't have to change your Hospital HIS.">
           <p>
-            Your HIS stays the system of record, and your front office keeps working in it. Flowtra
-            works from what your HIS already exports, mapped once at onboarding.
+            Your Hospital HIS stays the system of record, and your front office keeps working in it. Flowtra
+            works from what your Hospital HIS already exports, mapped once at onboarding.
           </p>
         </SectionHead>
 
         <FlowSteps
-          label="How Flowtra works beside your HIS"
+          label="How Flowtra works beside your Hospital HIS"
           steps={[
-            { title: "Your HIS", detail: "Exports admission and bill files." },
+            { title: "Your Hospital HIS", detail: "Exports admission and bill files." },
             { title: "Flowtra desktop", detail: "Imports them, and also reads payer portals and payer mail." },
             { title: "Flowtra web", detail: "Claims, queries, case files and the revenue board." },
           ]}
@@ -468,7 +581,7 @@ function OwnHisSection() {
 
         <Checklist
           items={[
-            "The Flowtra desktop imports your HIS's admission and bill files, with a column map set once at onboarding.",
+            "The Flowtra desktop imports your Hospital HIS's admission and bill files, with a column map set once at onboarding.",
             "You get the claims list, queries, case files, pre-auth drafting, the revenue board and the IRDAI 3-hour task, as in Revenue Intelligence.",
             "No custom code, and no vendor-specific integration: the same product for every hospital.",
           ]}
@@ -529,14 +642,14 @@ function GettingStarted() {
   return (
     <section id="getting-started" className="section section-tint">
       <div className="container">
-        <SectionHead eyebrow="Getting started" title="About 4 weeks from contract to go-live.">
+        <SectionHead eyebrow="Getting started" title="How a hospital is set up.">
           <p>
             Every setting starts from a researched default; we only ask where your hospital differs.
           </p>
         </SectionHead>
 
         <FlowSteps
-          label="The four-week plan"
+          label="The set-up plan"
           steps={[
             { title: "1. Set-up", detail: "Your hospital created in Flowtra; defaults confirmed from your answers." },
             { title: "2. Desktop install", detail: "On the insurance desk PCs." },
@@ -606,23 +719,17 @@ function Videos({ config }: { config: SiteConfig }) {
           </div>
         ) : null}
 
+        {/* Roadmap only: the deck's "Future enhancements" slide. Nothing here is live; no dates. */}
         <div className="coming-next">
-          <h3>Coming next</h3>
+          <h3>Roadmap, not available today</h3>
+          <p>Everything above this block is live today. Pilot hospitals shape what comes first.</p>
           <div className="card-grid card-grid-2">
-            <article className="card">
-              <h4>Ask Flowtra</h4>
-              <p>
-                A case-aware assistant: ask about a patient&apos;s stay, claim, payer mails and
-                pending steps, and get answers from what is already in your hospital&apos;s Flowtra.
-              </p>
-            </article>
-            <article className="card">
-              <h4>Billing reconciliation</h4>
-              <p>
-                The final bill, the insurer&apos;s approval and the settlement compared for each stay,
-                with every difference shown.
-              </p>
-            </article>
+            {ROADMAP.map((item) => (
+              <article key={item.title} className="card">
+                <h4>{item.title}</h4>
+                <p>{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
@@ -637,14 +744,16 @@ function Contact({ config }: { config: SiteConfig }) {
       <div className="container contact-panel">
         <div>
           <p className="eyebrow">Next steps</p>
-          <h2>Judge Flowtra on your own claims.</h2>
+          <h2>Your stuck-money report in 30 days, free.</h2>
           <ol className="next-steps">
             <li>
-              <strong>A 30-minute demo</strong> on our demo hospital, with made-up patients and claims.
+              <strong>A date to connect the Flowtra desktop</strong> to your payer portals and payer
+              mailbox. Your own staff sign in; nothing changes in your Hospital HIS. Not ready for a
+              date? Start with a 30-minute demo on our demo hospital, with invented patients.
             </li>
             <li>
-              <strong>A pilot of Revenue Intelligence on your own insured claims:</strong> we install
-              the desktop at your insurance desk and run it on your claims.
+              <strong>The free 60-day pilot on your own insured claims:</strong> your stuck-money
+              report by day 30, and your decision on day 60.
             </li>
             <li>
               If the whole-hospital system fits, we plan the HIS move with you, desk by desk.
@@ -654,7 +763,7 @@ function Contact({ config }: { config: SiteConfig }) {
 
         <div className="contact-box">
           <a className="button button-primary" href={contact.bookDemoHref}>
-            Book a demo
+            Get your stuck-money report
           </a>
           <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
             Try the live demo
@@ -689,6 +798,7 @@ export function HealthcareSite({ config }: { config: SiteConfig }) {
       <main id="top">
         <Hero config={config} />
         <Problem />
+        <Pilot config={config} />
         <WaysToStart config={config} />
         <RevenueIntelligence />
         <DesktopSection />

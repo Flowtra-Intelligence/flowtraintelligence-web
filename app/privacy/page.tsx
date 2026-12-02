@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" effectiveDate="29 November 2026">
+    <LegalPage title="Privacy policy" effectiveDate="2 December 2026">
       <p>
         This policy explains how Flowtra Intelligence (&quot;Flowtra&quot;, &quot;we&quot;) handles
         data in this website and in Flowtra Healthcare, our software for hospital revenue and
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         <li>
           <strong>Case and claim data</strong>{" "}the hospital enters or connects: patient and
           admission details, insurance and claim records, bills, and documents. Aadhaar numbers
-          are stored masked and are never sent to an AI model.
+          are stored encrypted, shown masked on screen, and are never sent to an AI model.
         </li>
         <li>
           <strong>Email from a connected mailbox</strong>{" "}(Gmail or Zoho Mail), described in detail
