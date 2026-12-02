@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: `Book a demo | ${brand}`,
     description:
-      "Ask for a 30-minute demo of Flowtra Healthcare on our demo hospital. We call you within one working day.",
+      "Ask for the free 60-day pilot of Flowtra Healthcare, with your stuck-money report within days of connecting, or a 30-minute demo on our demo hospital. We call you within one working day.",
   };
 }
 
@@ -51,12 +51,12 @@ export default async function BookDemoPage({ searchParams }: { searchParams: Sea
               </div>
               <ol className="demo-steps">
                 <li>
-                  <strong>A 30-minute demo</strong> on our demo hospital, with made-up patients and
+                  <strong>A 30-minute demo</strong> on our demo hospital, with invented patients and
                   claims.
                 </li>
                 <li>
-                  <strong>A pilot of Revenue Intelligence</strong> on your own insured claims, if it
-                  fits.
+                  <strong>The free 60-day pilot</strong> on your own insured claims: your
+                  stuck-money report within days, read back through your own payer portals and payer mail.
                 </li>
               </ol>
               <p className="demo-fallback">

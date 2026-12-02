@@ -14,10 +14,10 @@ const NAV = [
 ];
 
 const PROOF = [
-  { title: "Proven at a real hospital", body: "Payer portal automation proven on real insured claims." },
+  { title: "Your stuck-money report within days", body: "Free, from a 60-day pilot on your own claims." },
   { title: "Hosted in India", body: "One database per hospital, on Microsoft Azure." },
   { title: "A person always submits", body: "Flowtra prepares; your staff check and send." },
-  { title: "Live in about 4 weeks", body: "Starting with a free pilot on your own claims." },
+  { title: "Beside your Hospital HIS", body: "No custom code; your Hospital HIS is not touched." },
 ];
 
 const BELIEFS = [
@@ -31,7 +31,7 @@ const BELIEFS = [
   },
   {
     title: "Every amount traceable",
-    body: "Every figure on screen traces to the source it came from and when it was read. Where two sources disagree, you see both, not a tidy number that hides the gap.",
+    body: "On the revenue board, every amount traces to the source it came from and when it was read. Where two sources disagree, you see both, not a tidy number that hides the gap. “Paid” is what the payer reports; we do not read your bank.",
   },
 ];
 
@@ -59,8 +59,9 @@ export function CompanySite({ config }: { config: SiteConfig }) {
           accent="Patients go home on time."
           lead={
             <p>
-              Flowtra Healthcare follows every insured claim until the money arrives, clears
-              discharges against the IRDAI 3-hour rule, and runs the hospital on one record.
+              Flowtra Healthcare follows every insured rupee from pre-auth to payment, times the
+              final approval against the IRDAI 3-hour rule, and, for hospitals that want it, runs
+              the hospital on one record.
             </p>
           }
           primary={{ label: "Book a demo", href: contact.bookDemoHref }}
@@ -87,9 +88,10 @@ export function CompanySite({ config }: { config: SiteConfig }) {
               <h2>Money and discharge are where a hospital&apos;s day goes wrong.</h2>
               <div className="prose">
                 <p>
-                  For an Indian private hospital, a large share of income comes through insurers
-                  and TPAs, and much of it waits there. Approvals come in below the bill, queries sit unanswered, and approved money goes unfollowed until someone
-                  notices. The cash is earned; it is simply stuck.
+                  For an Indian private hospital, a large part of the bill is paid by insurers and
+                  TPAs, and much of it waits there. Approvals come in below the bill, deductions go
+                  unexplained, and claims the payer has settled sit with no word of payment. Each
+                  gap is small on one claim, and nobody adds them up.
                 </p>
                 <p>
                   The same gap shows at discharge. The patient is clinically ready to go home, but
@@ -162,7 +164,10 @@ export function CompanySite({ config }: { config: SiteConfig }) {
             <div>
               <p className="eyebrow">Contact</p>
               <h2>Talk to us.</h2>
-              <p>A 30-minute demo on our demo hospital, then a pilot on your own insured claims.</p>
+              <p>
+                Your stuck-money report within days, free, in a 60-day pilot on your own insured
+                claims, or a 30-minute demo on our demo hospital first.
+              </p>
             </div>
             <div className="contact-box">
               <a className="button button-primary" href={contact.bookDemoHref}>
