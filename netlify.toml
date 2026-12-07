@@ -4,3 +4,26 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# flowtra.app is the retired Botflows domain (owner decision 4 Nov 2026).
+# Old links such as www.flowtra.app/in/healthcare now go to the healthcare site.
+# These rules match only when flowtra.app / www.flowtra.app is attached to this
+# Netlify project as a domain alias; until then they are inert.
+[[redirects]]
+  from = "https://www.flowtra.app/*"
+  to = "https://healthcare.flowtraintelligence.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://flowtra.app/*"
+  to = "https://healthcare.flowtraintelligence.com/"
+  status = 301
+  force = true
+
+# The healthcare site lives on its own subdomain; make the path form work too.
+[[redirects]]
+  from = "/healthcare"
+  to = "https://healthcare.flowtraintelligence.com/"
+  status = 301
+  force = true
