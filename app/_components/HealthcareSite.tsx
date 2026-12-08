@@ -5,12 +5,14 @@
  * days, free"). Claim only what is live; when the deck changes, change this file with it.
  * Honesty rules the deck sets and this page keeps:
  * - "Paid" is what the payer reports (advice, UTR, mail). Flowtra does not read the bank;
- *   never say "bank credit" or "money in your bank". Bank matching is roadmap only.
+ *   never say "bank credit" or "money in your bank". Bank matching is not on this page.
  * - No statistics, customer names, quotes or results, and no prices ("pricing on request").
  * - "Payer" and "payer portal", not a portal vendor's name; "Hospital HIS" for theirs.
- * - Roadmap items appear only under the clearly labelled roadmap block in Videos. The
- *   "Where we are going" block under the outcomes is direction only: labelled as not yet all
- *   built, no named future features and no dates.
+ * - Roadmap items appear only in the "What pilot hospitals get next" block in Videos, which
+ *   sits below the line "Everything above is live today". Its wording is positive (owner,
+ *   8 Dec 2026: no "not built" / "not available"), but nothing in it is described as live.
+ *   The "Where we are going" block under the outcomes is aims only: no named future
+ *   features and no dates.
  * Product images come from app/_lib/screens.ts (demo captures and cleared HIS stills).
  */
 import type { ReactNode } from "react";
@@ -28,7 +30,7 @@ const NAV = [
   { label: "Getting started", href: "#getting-started" },
 ];
 
-/** The deck's "Future enhancements" slide. Roadmap only, never described as live. */
+/** The deck's "Future enhancements" slide, shown as what pilot hospitals get next. Never described as live. */
 const ROADMAP = [
   {
     title: "Ask Flowtra",
@@ -36,19 +38,11 @@ const ROADMAP = [
   },
   {
     title: "Learning your hospital",
-    body: "Today Flowtra learns in a limited, safe way, from your team's corrections and from payer senders once the evidence is reliable. A trained model for each hospital is on the roadmap.",
+    body: "Flowtra learns from your team's corrections and your payers' patterns, and gets sharper at your hospital's work the longer you use it.",
   },
   {
     title: "De-identified learning across hospitals",
     body: "A shared model that learns only de-identified patterns, such as how a payer behaves or why queries are raised. Never patient records, and only with the hospital's consent.",
-  },
-  {
-    title: "Bank statement matching",
-    body: "Reading your bank statement against what payer portals and payer mail report. Today Flowtra does not read the bank; “paid” is what the payer reports.",
-  },
-  {
-    title: "Money held by queries",
-    body: "Money held by open queries and missing documents, shown in rupees, claim by claim.",
   },
   {
     title: "Source agreement on every figure",
@@ -151,7 +145,7 @@ function Outcomes() {
         </div>
 
         <div className="coming-next">
-          <h3>Where we are going · Direction, not yet all built</h3>
+          <h3>Where we are going</h3>
           <article className="card">
             <h4>One record for every insured patient, from admission to payment.</h4>
             <Checklist items={DIRECTION_AIMS} />
@@ -780,10 +774,10 @@ function Videos({ config }: { config: SiteConfig }) {
           </div>
         ) : null}
 
-        {/* Roadmap only: the deck's "Future enhancements" slide. Nothing here is live; no dates. */}
+        {/* The deck's "Future enhancements" slide, worded positively (owner, 8 Dec 2026). Nothing here is described as live; no dates. */}
         <div className="coming-next">
-          <h3>Roadmap, not available today</h3>
-          <p>Everything above this block is live today. Pilot hospitals shape what comes first.</p>
+          <h3>What pilot hospitals get next</h3>
+          <p>Everything above is live today. Pilot hospitals get each of these first, as it arrives, and help decide the order.</p>
           <div className="card-grid card-grid-2">
             {ROADMAP.map((item) => (
               <article key={item.title} className="card">
