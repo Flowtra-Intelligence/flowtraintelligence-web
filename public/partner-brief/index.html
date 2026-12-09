@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowtra partner briefing</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A short briefing page for a prospective sales partner of Flowtra, hospital insurance revenue software. It opens with a four-minute product video, then lists the problem, what the product does, why hospitals buy, two short feature videos, the partner role and how a hospital comes on board. Like a one-page sales brief with embedded videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, senior-to-senior brief; ten minutes, no fluff.
+   IDEA: a clinic's case folder: a cover with the film, then tabbed sheets.
+   PICTURE: the four-minute product video, large, on the cover band.
+   COLOUR and TYPE: Flowtra teal #0f6b5c ground, white, one warm accent; Hanken Grotesk.
+   LAYOUT: cover band (title + video), then sheets in two columns, then the two short films, then the partner role. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1716);--ink:light-dark(#18242b,#e6efed);--mute:light-dark(#4a5a66,#a7b8b4);
+  --teal:#0f6b5c;--teal2:light-dark(#e9f4f1,#15302b);--line:light-dark(#cfe1dc,#24413b);--acc:#f2a541}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.cover{background:var(--teal);color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,52px);align-items:center}
+.brand{font-weight:700;font-size:14px;opacity:.85;margin:0 0 10px}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:300;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;margin:0 0 18px;max-width:34em;opacity:.95}
+.time{display:inline-block;background:var(--acc);color:#1d1606;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+video{width:100%;display:block;border-radius:10px;background:#000;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.cap{font-size:14px;opacity:.85;margin-top:8px}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;color:var(--teal)}
+@media (prefers-color-scheme:dark){h2{color:#6fd1bd}}
+:root[data-theme=dark] h2{color:#6fd1bd}:root[data-theme=light] h2{color:var(--teal)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+ul{margin:0;padding-left:20px}li{margin-bottom:7px}
+p{margin:0 0 10px;max-width:70ch}
+.sheet{background:var(--teal2)}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.films h3{font-size:18px;margin:12px 0 4px}.films p{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.step{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.step b{display:block;color:var(--teal);margin-bottom:4px}
+.note{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+a{color:inherit}
+@media(max-width:820px){.cover .wrap,.cols,.films{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band cover">
+  <div class="wrap">
+    <div>
+      <p class="brand">Flowtra Intelligence</p>
+      <h1>The insurance money a hospital is owed, and what is holding it up</h1>
+      <p class="lede">A short briefing for a prospective sales partner in Hyderabad and Telangana. Start with the four-minute film; the rest of the page can be skimmed in five.</p>
+      <span class="time">About 10 minutes in all</span>
+    </div>
+    <div>
+      <video src="overview.mp4" controls preload="metadata" playsinline></video>
+      <p class="cap">Revenue Intelligence overview, 4 min: the insurance desk's home, every claim in one list, one claim's money, the case file, the revenue board, ageing by payer, settled but not yet paid.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>The problem every insured hospital has</h2>
+      <p>Cash waits with insurers and TPAs. Approvals come in below the bill, queries sit unanswered, rejections arrive late, and approved money is not followed up. The insurance desk switches between payer portals, the TPA mailbox, the HIS and spreadsheets, and no one sees the whole picture.</p>
+    </div>
+    <div>
+      <h2>What Flowtra does, built and running today</h2>
+      <ul>
+        <li><b>Reads the payer portals and the TPA mailbox,</b> so every claim and every payer mail lands in one list.</li>
+        <li><b>Every claim tells its story:</b> where it stands, the amount at risk, how long it has waited, the next step.</li>
+        <li><b>Case files are checked before they go,</b> so fewer queries come back.</li>
+        <li><b>Pre-auth and query replies are drafted;</b> hospital staff check and submit.</li>
+        <li><b>Final-approval chase</b> within the IRDAI 3-hour window.</li>
+        <li><b>Receivables by age and payer</b> for the owner and CFO.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sheet">
+  <div class="wrap cols">
+    <div>
+      <h2>Why hospitals say yes</h2>
+      <ul>
+        <li><b>Works with their current HIS:</b> no switch, no custom code. A full HIS is available if they want one.</li>
+        <li><b>Starts with a free assessment:</b> a report on where their insurance money is stuck, within days.</li>
+        <li><b>Then a free 60-day pilot</b> on their own claims, with written measures and a decision date.</li>
+        <li><b>Their data stays in India,</b> one database per hospital; Aadhaar is encrypted and masked.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>The partner role</h2>
+      <p><b>What you do:</b> open doors with hospital owners, CEOs and insurance or credit heads; set up assessments and demos (I run the demos, onboarding and support); help close, and stay the hospital's trusted contact.</p>
+      <p><b>What you get:</b> commission on the revenue from every hospital you bring in, a founding stake that grows as hospitals sign, a ready product, and a founder who builds what your hospitals ask for.</p>
+      <p class="note">Exact terms are agreed together.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Two short films, if you have five more minutes</h2>
+    <div class="films">
+      <div>
+        <video src="preauth-queries.mp4" controls preload="metadata" playsinline></video>
+        <h3>Pre-auth and queries, 2:50</h3>
+        <p>Flowtra prepares the payer draft from the case, saves it as a draft on the payer portal for staff to check, then answers a payer query with the right documents attached.</p>
+      </div>
+      <div>
+        <video src="revenue-board.mp4" controls preload="metadata" playsinline></video>
+        <h3>The revenue board, 2:37</h3>
+        <p>Seven stays on one board: part-paid claims, sources that disagree, and how it works alongside the hospital's own HIS.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">All films are recorded on Flowtra's demo hospital with sample patients and claims.</p>
+  </div>
+</section>
+
+<section class="band sheet">
+  <div class="wrap">
+    <h2>How a hospital comes on board</h2>
+    <div class="steps">
+      <div class="step"><b>1. Assessment</b>A free report on where their insurance money is stuck, within days.</div>
+      <div class="step"><b>2. Pilot</b>60 days on their own claims, free, with an agreed decision date.</div>
+      <div class="step"><b>3. Go-live</b>About 4 weeks: setup, desk install, data import, training.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Sreenivasa Ediga</b>, Founder. 20+ years building healthcare and enterprise software in the US, including 10 years on medical-device software at Philips Respironics.</p>
+    <p class="note">contact@flowtraintelligence.com · <a href="https://healthcare.flowtraintelligence.com">healthcare.flowtraintelligence.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
