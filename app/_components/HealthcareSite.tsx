@@ -1,7 +1,7 @@
 /**
  * healthcare.flowtraintelligence.com: the product site for Flowtra Healthcare.
  *
- * Copy follows the published sales deck (overview v13, "Your stuck-money report in 30
+ * Copy follows the published sales deck (overview v13; the report is now the "Insurance Revenue Recovery Assessment", owner 3 Dec 2026; was "stuck-money report in 30
  * days, free"). Claim only what is live; when the deck changes, change this file with it.
  * Honesty rules the deck sets and this page keeps:
  * - "Paid" is what the payer reports (advice, UTR, mail). Flowtra does not read the bank;
@@ -109,7 +109,7 @@ function Hero({ config }: { config: SiteConfig }) {
   return (
     <DarkHero
       eyebrow="Flowtra Healthcare · Free 60-day pilot"
-      title="Your stuck-money report"
+      title="Your Insurance Revenue Recovery Assessment"
       accent="within days, free."
       lead={
         <p>
@@ -120,7 +120,7 @@ function Hero({ config }: { config: SiteConfig }) {
           and the report is yours to keep, whatever you decide.
         </p>
       }
-      primary={{ label: "Get your stuck-money report", href: config.contact.bookDemoHref }}
+      primary={{ label: "Get your free assessment", href: config.contact.bookDemoHref }}
       secondary={{ label: "Try the live demo", href: config.demoUrl, newTab: true }}
       main={SCREENS.deskAttention}
       overlay={SCREENS.readinessList}
@@ -202,7 +202,7 @@ function Pilot({ config }: { config: SiteConfig }) {
             {
               title: "Within days",
               detail:
-                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in. It reads back through their history, and your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
+                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in. It reads back through their history, and your finance head gets the one-page Insurance Revenue Recovery Assessment: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
             },
             {
               title: "Week 1",
@@ -224,7 +224,7 @@ function Pilot({ config }: { config: SiteConfig }) {
         <p className="pricing-line">
           After the pilot: one flat monthly fee set by hospital size, with no charge per claim, per
           user or per desk. Pricing on request.{" "}
-          <a href={config.contact.bookDemoHref}>Get your stuck-money report</a>.
+          <a href={config.contact.bookDemoHref}>Get your Insurance Revenue Recovery Assessment</a>.
         </p>
       </div>
     </section>
@@ -390,7 +390,7 @@ function RevenueIntelligence() {
                 <><strong>Approved, not settled:</strong> the payer approved, and nothing has moved since.</>,
                 <><strong>Settled, not paid:</strong> the payer&apos;s own record says settled, but no payment has been reported. These look closed, so they are never chased.</>,
                 <><strong>Recoverable:</strong> what the payer paid below its own approval, after TDS, claim by claim, with a follow-up status.</>,
-                "Each list shows ageing, so the oldest money is easy to find. These lists are what the stuck-money report is made from.",
+                "Each list shows ageing, so the oldest money is easy to find. These lists are what the Insurance Revenue Recovery Assessment is made from.",
               ]}
             />
           </FeatureRow>
@@ -799,7 +799,7 @@ function Contact({ config }: { config: SiteConfig }) {
       <div className="container contact-panel">
         <div>
           <p className="eyebrow">Next steps</p>
-          <h2>Your stuck-money report within days, free.</h2>
+          <h2>Your Insurance Revenue Recovery Assessment within days, free.</h2>
           <ol className="next-steps">
             <li>
               <strong>A date to connect the Flowtra desktop</strong> to your payer portals and payer
@@ -807,8 +807,8 @@ function Contact({ config }: { config: SiteConfig }) {
               date? Start with a 30-minute demo on our demo hospital, with invented patients.
             </li>
             <li>
-              <strong>The free 60-day pilot on your own insured claims:</strong> your stuck-money
-              report within days of connecting, and your decision on day 60.
+              <strong>The free 60-day pilot on your own insured claims:</strong> your Insurance Revenue Recovery Assessment
+              within days of connecting, and your decision on day 60.
             </li>
             <li>
               If the whole-hospital system fits, we plan the HIS move with you, desk by desk.
@@ -818,7 +818,7 @@ function Contact({ config }: { config: SiteConfig }) {
 
         <div className="contact-box">
           <a className="button button-primary" href={contact.bookDemoHref}>
-            Get your stuck-money report
+            Get your free assessment
           </a>
           <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
             Try the live demo
