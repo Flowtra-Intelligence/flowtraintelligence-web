@@ -19,9 +19,9 @@ const SEO: Record<
   { title: string; description: string; image: string; imageAlt: string }
 > = {
   healthcare: {
-    title: "Flowtra Healthcare | Your stuck-money report within days, free",
+    title: "Flowtra Healthcare | Free Insurance Revenue Recovery Assessment, within days",
     description:
-      "A free 60-day pilot for Indian private hospitals: within days, a one-page report from your own payer portals and payer mail, read back through their history, of what is approved but not settled, settled with no payment advice yet, and deducted, by payer and by age. Flowtra drafts; your staff submit.",
+      "A free Insurance Revenue Recovery Assessment for Indian private hospitals: within days, one page built from your own payer portals and payer mail, read back through their history, showing what is approved but not settled, settled with no payment advice yet, and deducted, by payer and by age. Flowtra drafts; your staff submit.",
     image: OG_IMAGE,
     imageAlt: "Flowtra insurance desk home with claims that need attention",
   },

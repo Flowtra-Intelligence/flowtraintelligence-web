@@ -1,8 +1,12 @@
 /**
  * healthcare.flowtraintelligence.com: the product site for Flowtra Healthcare.
  *
- * Copy follows the published sales deck (overview v13, "Your stuck-money report in 30
- * days, free"). Claim only what is live; when the deck changes, change this file with it.
+ * Copy follows the published sales deck: the free offer is the "Insurance Revenue Recovery
+ * Assessment" (owner, 3 Dec 2026; it replaced "stuck-money report"), assessment first and the
+ * pilot after. Claim only what is live; when the deck changes, change this file with it.
+ * The managed insurance desk (owner, 12 Dec 2026) is a service for smaller hospitals: our
+ * insurance specialist runs the desk remotely on Flowtra and, under the hospital's written
+ * authorisation, submits to payers. Everywhere else "your staff submit" describes the software.
  * Honesty rules the deck sets and this page keeps:
  * - "Paid" is what the payer reports (advice, UTR, mail). Flowtra does not read the bank;
  *   never say "bank credit" or "money in your bank". Bank matching is not on this page.
@@ -21,13 +25,13 @@ import type { SiteConfig } from "../_lib/site-config";
 import { DarkHero, Screenshot, SectionHead, SiteFooter, SiteHeader } from "./SiteChrome";
 
 const NAV = [
-  { label: "Free pilot", href: "#pilot" },
+  { label: "Watch", href: "#watch" },
+  { label: "Assessment", href: "#pilot" },
   { label: "Ways to start", href: "#start" },
   { label: "Revenue Intelligence", href: "#revenue-intelligence" },
   { label: "HIS", href: "#his" },
   { label: "Discharge", href: "#discharge" },
   { label: "Data and privacy", href: "#data" },
-  { label: "Getting started", href: "#getting-started" },
 ];
 
 /** The deck's "Future enhancements" slide, shown as what pilot hospitals get next. Never described as live. */
@@ -108,19 +112,19 @@ function FlowSteps({ steps, label }: { steps: { title: string; detail?: string }
 function Hero({ config }: { config: SiteConfig }) {
   return (
     <DarkHero
-      eyebrow="Flowtra Healthcare · Free 60-day pilot"
-      title="Your stuck-money report"
-      accent="within days, free."
+      eyebrow="Flowtra Healthcare · Free assessment"
+      title="Free Insurance Revenue Recovery Assessment,"
+      accent="within days."
       lead={
         <p>
           Every insured rupee, followed from pre-auth to payment. Within days of connecting your
           payer portals and payer mail, Flowtra reads back through their history, so you do not
           wait for new claims. Your finance head gets one page: approved but not settled, settled
-          with no payment advice yet, and deductions, by payer and by age. It starts a free pilot,
-          and the report is yours to keep, whatever you decide.
+          with no payment advice yet, and deductions, by payer and by age. If it shows money worth
+          chasing, a free pilot follows, and the assessment is yours to keep, whatever you decide.
         </p>
       }
-      primary={{ label: "Get your stuck-money report", href: config.contact.bookDemoHref }}
+      primary={{ label: "Get your free assessment", href: config.contact.bookDemoHref }}
       secondary={{ label: "Try the live demo", href: config.demoUrl, newTab: true }}
       main={SCREENS.deskAttention}
       overlay={SCREENS.readinessList}
@@ -183,6 +187,42 @@ function Problem() {
   );
 }
 
+/**
+ * The short video (cut from the RI overview: problem card, one claim's money, settled-not-paid,
+ * finance ageing, the assessment offer) and the one-page overview. Both are recorded on the demo
+ * hospital with invented patients, and both are what referrers forward.
+ */
+function Watch() {
+  return (
+    <section id="watch" className="section section-tint">
+      <div className="container watch-grid">
+        <div>
+          <p className="eyebrow">Watch</p>
+          <h2>Flowtra in a minute and a half.</h2>
+          <p>
+            One claim&apos;s money, a claim the payer settled with no payment yet, and where the money
+            is waiting across payers. Recorded on our demo hospital, with invented patients.
+          </p>
+          <p>
+            <a className="button button-secondary" href="/flowtra-healthcare-one-pager.pdf" download>
+              Download the one-page overview (PDF)
+            </a>
+          </p>
+        </div>
+        <video
+          className="watch-video"
+          controls
+          preload="metadata"
+          playsInline
+          poster="/video/flowtra-short-poster.jpg"
+          src="/video/flowtra-short.mp4"
+          aria-label="A short video of Flowtra Healthcare on our demo hospital"
+        />
+      </div>
+    </section>
+  );
+}
+
 /** The offer, as the deck's pilot slide states it. Never print a price here. */
 function Pilot({ config }: { config: SiteConfig }) {
   return (
@@ -202,7 +242,7 @@ function Pilot({ config }: { config: SiteConfig }) {
             {
               title: "Within days",
               detail:
-                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in. It reads back through their history, and your finance head gets the one-page stuck-money report: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
+                "We connect the Flowtra desktop to your payer portals and payer mailbox, with your own staff signing in. It reads back through their history, and your finance head gets the one-page Insurance Revenue Recovery Assessment: approved but not settled, settled with no payment advice yet, and deductions, by payer and by age.",
             },
             {
               title: "Week 1",
@@ -216,7 +256,7 @@ function Pilot({ config }: { config: SiteConfig }) {
         />
 
         <p className="note">
-          The report shows what your payers report and say. &ldquo;Paid&rdquo; means the payer
+          The assessment shows what your payers report and say. &ldquo;Paid&rdquo; means the payer
           has reported the payment (a payment advice, a UTR or a mail). Flowtra does not read your
           bank statement; it is not a bank reconciliation.
         </p>
@@ -224,7 +264,7 @@ function Pilot({ config }: { config: SiteConfig }) {
         <p className="pricing-line">
           After the pilot: one flat monthly fee set by hospital size, with no charge per claim, per
           user or per desk. Pricing on request.{" "}
-          <a href={config.contact.bookDemoHref}>Get your stuck-money report</a>.
+          <a href={config.contact.bookDemoHref}>Get your free assessment</a>.
         </p>
       </div>
     </section>
@@ -257,7 +297,7 @@ function WaysToStart({ config }: { config: SiteConfig }) {
   return (
     <section id="start" className="section section-tint">
       <div className="container">
-        <SectionHead eyebrow="Three ways to start" title="Start with the claims; move the whole hospital when you are ready.">
+        <SectionHead eyebrow="Ways to start" title="Start with the claims; move the whole hospital when you are ready.">
           <p>
             Revenue Intelligence is in every offering: the Flowtra desktop reads payer portals and
             payer mail, and the web gives the insurance desk one list. Add our HIS so the admission, the
@@ -282,6 +322,25 @@ function WaysToStart({ config }: { config: SiteConfig }) {
             </article>
           ))}
         </div>
+
+        <article id="managed-desk" className="card managed-desk">
+          <span className="badge">For smaller hospitals</span>
+          <h3>Or let us run your insurance desk.</h3>
+          <p>
+            An experienced hospital insurance specialist from our team runs your insurance desk
+            remotely, on Flowtra. Under your written authorisation, we handle the work with your payers
+            and submit it, and you see every claim in Flowtra as it moves.
+          </p>
+          <Checklist
+            items={[
+              "Pre-auths and enhancements.",
+              "Payer queries, and chasing the documents they need.",
+              "The insurer's final approval at discharge.",
+              "Settlement follow-up until the money is paid.",
+            ]}
+          />
+          <p className="note">It starts the same way: with your free Insurance Revenue Recovery Assessment.</p>
+        </article>
 
         <p className="pricing-line">
           Pricing on request. <a href={config.contact.bookDemoHref}>Book a demo</a> and we will
@@ -390,7 +449,7 @@ function RevenueIntelligence() {
                 <><strong>Approved, not settled:</strong> the payer approved, and nothing has moved since.</>,
                 <><strong>Settled, not paid:</strong> the payer&apos;s own record says settled, but no payment has been reported. These look closed, so they are never chased.</>,
                 <><strong>Recoverable:</strong> what the payer paid below its own approval, after TDS, claim by claim, with a follow-up status.</>,
-                "Each list shows ageing, so the oldest money is easy to find. These lists are what the stuck-money report is made from.",
+                "Each list shows ageing, so the oldest money is easy to find. These lists are what the Insurance Revenue Recovery Assessment is made from.",
               ]}
             />
           </FeatureRow>
@@ -799,7 +858,7 @@ function Contact({ config }: { config: SiteConfig }) {
       <div className="container contact-panel">
         <div>
           <p className="eyebrow">Next steps</p>
-          <h2>Your stuck-money report within days, free.</h2>
+          <h2>Your free Insurance Revenue Recovery Assessment, within days.</h2>
           <ol className="next-steps">
             <li>
               <strong>A date to connect the Flowtra desktop</strong> to your payer portals and payer
@@ -807,8 +866,8 @@ function Contact({ config }: { config: SiteConfig }) {
               date? Start with a 30-minute demo on our demo hospital, with invented patients.
             </li>
             <li>
-              <strong>The free 60-day pilot on your own insured claims:</strong> your stuck-money
-              report within days of connecting, and your decision on day 60.
+              <strong>Your free assessment within days of connecting,</strong> then the free 60-day
+              pilot on your own insured claims, and your decision on day 60.
             </li>
             <li>
               If the whole-hospital system fits, we plan the HIS move with you, desk by desk.
@@ -818,7 +877,7 @@ function Contact({ config }: { config: SiteConfig }) {
 
         <div className="contact-box">
           <a className="button button-primary" href={contact.bookDemoHref}>
-            Get your stuck-money report
+            Get your free assessment
           </a>
           <a className="button button-secondary" href={config.demoUrl} target="_blank" rel="noreferrer">
             Try the live demo
@@ -854,6 +913,7 @@ export function HealthcareSite({ config }: { config: SiteConfig }) {
         <Hero config={config} />
         <Outcomes />
         <Problem />
+        <Watch />
         <Pilot config={config} />
         <WaysToStart config={config} />
         <RevenueIntelligence />

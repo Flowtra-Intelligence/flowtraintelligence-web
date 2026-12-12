@@ -14,7 +14,7 @@ const NAV = [
 ];
 
 const PROOF = [
-  { title: "Your stuck-money report within days", body: "Free, from a 60-day pilot on your own claims." },
+  { title: "A free assessment within days", body: "Your Insurance Revenue Recovery Assessment, from your own claims." },
   { title: "Hosted in India", body: "One database per hospital, on Microsoft Azure." },
   { title: "A person always submits", body: "Flowtra prepares; your staff check and send." },
   { title: "Beside your Hospital HIS", body: "No custom code; your Hospital HIS is not touched." },
@@ -165,8 +165,8 @@ export function CompanySite({ config }: { config: SiteConfig }) {
               <p className="eyebrow">Contact</p>
               <h2>Talk to us.</h2>
               <p>
-                Your stuck-money report within days, free, in a 60-day pilot on your own insured
-                claims, or a 30-minute demo on our demo hospital first.
+                A free Insurance Revenue Recovery Assessment within days, then a 60-day pilot on your
+                own insured claims, or a 30-minute demo on our demo hospital first.
               </p>
             </div>
             <div className="contact-box">
