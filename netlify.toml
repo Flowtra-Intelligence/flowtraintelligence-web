@@ -39,3 +39,16 @@
   for = "/partner-brief/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Hospital introduction page (owner, 12 Dec 2026): one link anyone can forward
+# to a hospital. Shared by link, not in the site menu, kept out of search so the
+# healthcare home page stays the page search engines show.
+[[redirects]]
+  from = "/hospitals"
+  to = "/hospitals/index.html"
+  status = 200
+
+[[headers]]
+  for = "/hospitals/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
