@@ -1522,3 +1522,30 @@ h4 {
     padding: 26px 20px;
   }
 }
+
+/* Watch: the short video beside its intro (healthcare site). */
+.watch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.watch-video {
+  width: 100%;
+  aspect-ratio: 1366 / 768;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--navy);
+}
+
+/* The managed insurance desk, below the three software offerings. */
+.managed-desk {
+  margin-top: 20px;
+}
+
+@media (max-width: 860px) {
+  .watch-grid {
+    grid-template-columns: 1fr;
+  }
+}

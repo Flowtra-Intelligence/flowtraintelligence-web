@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: `Book a demo | ${brand}`,
     description:
-      "Ask for the free 60-day pilot of Flowtra Healthcare, with your stuck-money report within days of connecting, or a 30-minute demo on our demo hospital. We call you within one working day.",
+      "Ask for the free Insurance Revenue Recovery Assessment from Flowtra Healthcare, within days of connecting, then a free 60-day pilot, or a 30-minute demo on our demo hospital. We call you within one working day.",
   };
 }
 
@@ -55,8 +55,9 @@ export default async function BookDemoPage({ searchParams }: { searchParams: Sea
                   claims.
                 </li>
                 <li>
-                  <strong>The free 60-day pilot</strong> on your own insured claims: your
-                  stuck-money report within days, read back through your own payer portals and payer mail.
+                  <strong>The free Insurance Revenue Recovery Assessment</strong> within days, read
+                  back through your own payer portals and payer mail, then the free 60-day pilot on
+                  your own insured claims.
                 </li>
               </ol>
               <p className="demo-fallback">
